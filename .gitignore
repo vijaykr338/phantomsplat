@@ -1,0 +1,44 @@
+# --- Secrets: never commit real environment files (the *.example files are the templates) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+service-account*.json
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# --- Node / Vite ---
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+*.tsbuildinfo
+npm-debug.log*
+
+# --- Local caches and temporary files ---
+.cache/
+tmp/
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# --- Vercel ---
+.vercel
+
+# --- Scene assets live in Backblaze B2 (and stay on disk locally for development) ---
+# Large PLY files must not be committed; use backend/scripts/sync_assets.py to upload them.
+frontend/public/assets/
+frontend/public/data/

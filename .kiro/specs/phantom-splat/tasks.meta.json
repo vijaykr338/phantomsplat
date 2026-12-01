@@ -1,0 +1,1186 @@
+{
+  "pbtResults": {
+    "9.2 Write property test for `querySpatialApi` error propagation": {
+      "status": "passed",
+      "lastRunTimestamp": 1794989778801
+    }
+  },
+  "executionHistory": {
+    "1.1 Update CSS design system in `viewer.css`": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505410545
+      },
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505428777
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506440132
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506460582
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794508006568
+      }
+    ],
+    "1.2 Extend `TopNav.tsx` with PhantomSplat branding and backend probe display": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505410620
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506440307
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506461671
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794508015976
+      }
+    ],
+    "1.3 Create `SceneExplorer.tsx` by refactoring `GroundTruthPanel`": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505410679
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506440439
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794507256594
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794508018798
+      }
+    ],
+    "1.4 Create `ObjectInspector.tsx` for the right dock": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505410734
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506440545
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794507257425
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794508024311
+      }
+    ],
+    "1.5 Create `PhantomChat.tsx` as the unified conversational component": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505410788
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506440641
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794508063428
+      },
+      {
+        "executionId": "deae25d9-bd32-4c17-983b-d88917652f57",
+        "chatSessionId": "sess_a2217fe8-50a0-4a38-9c38-f61bbac2c015",
+        "timestamp": 1794979749785
+      }
+    ],
+    "1.6 Create `DebugDrawer.tsx` with collapsible developer tools": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505410843
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506440739
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794508065079
+      },
+      {
+        "executionId": "deae25d9-bd32-4c17-983b-d88917652f57",
+        "chatSessionId": "sess_a2217fe8-50a0-4a38-9c38-f61bbac2c015",
+        "timestamp": 1794979529142
+      },
+      {
+        "executionId": "deae25d9-bd32-4c17-983b-d88917652f57",
+        "chatSessionId": "sess_a2217fe8-50a0-4a38-9c38-f61bbac2c015",
+        "timestamp": 1794979529466
+      },
+      {
+        "executionId": "deae25d9-bd32-4c17-983b-d88917652f57",
+        "chatSessionId": "sess_a2217fe8-50a0-4a38-9c38-f61bbac2c015",
+        "timestamp": 1794979749949
+      }
+    ],
+    "1.7 Update `SceneGallery.tsx` with availability probe support": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505410899
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506440859
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794508065617
+      },
+      {
+        "executionId": "deae25d9-bd32-4c17-983b-d88917652f57",
+        "chatSessionId": "sess_a2217fe8-50a0-4a38-9c38-f61bbac2c015",
+        "timestamp": 1794979529329
+      },
+      {
+        "executionId": "deae25d9-bd32-4c17-983b-d88917652f57",
+        "chatSessionId": "sess_a2217fe8-50a0-4a38-9c38-f61bbac2c015",
+        "timestamp": 1794979529576
+      },
+      {
+        "executionId": "deae25d9-bd32-4c17-983b-d88917652f57",
+        "chatSessionId": "sess_a2217fe8-50a0-4a38-9c38-f61bbac2c015",
+        "timestamp": 1794979750095
+      }
+    ],
+    "1.8 Update `rebuildGroundTruthOverlay` with PhantomSplat colour scheme": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505410949
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506440983
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794507260139
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794508028312
+      }
+    ],
+    "1.9 Restructure `Viewer.tsx` layout and add new state": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505411003
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506441078
+      },
+      {
+        "executionId": "deae25d9-bd32-4c17-983b-d88917652f57",
+        "chatSessionId": "sess_a2217fe8-50a0-4a38-9c38-f61bbac2c015",
+        "timestamp": 1794979764982
+      },
+      {
+        "executionId": "deae25d9-bd32-4c17-983b-d88917652f57",
+        "chatSessionId": "sess_a2217fe8-50a0-4a38-9c38-f61bbac2c015",
+        "timestamp": 1794980077150
+      }
+    ],
+    "1.10 Delete `ChatPanel.tsx` and `SpatialRagChat.tsx` after `PhantomChat` is integrated": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505411058
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506441177
+      },
+      {
+        "executionId": "deae25d9-bd32-4c17-983b-d88917652f57",
+        "chatSessionId": "sess_a2217fe8-50a0-4a38-9c38-f61bbac2c015",
+        "timestamp": 1794980077306
+      },
+      {
+        "executionId": "deae25d9-bd32-4c17-983b-d88917652f57",
+        "chatSessionId": "sess_a2217fe8-50a0-4a38-9c38-f61bbac2c015",
+        "timestamp": 1794980126295
+      }
+    ],
+    "2. Checkpoint — Phase 1 complete": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505411150
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506441262
+      }
+    ],
+    "3.1 Extend `models.py` with new types": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505411208
+      },
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505429212
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506441360
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794507051667
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794508038643
+      }
+    ],
+    "3.2 Add spatial constants and implement `on_surface` in `spatial.py`": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505411279
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506441458
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794507260787
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794508039662
+      }
+    ],
+    "3.3 Write property test for `on_surface`": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505411333
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506441550
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794508066341
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980328285
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980668824
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980830269
+      }
+    ],
+    "3.4 Implement `around` in `spatial.py`": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505411574
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506441652
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794508067525
+      }
+    ],
+    "3.5 Write property tests for `around`": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505411663
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506441750
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980328547
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794981462817
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794981724014
+      }
+    ],
+    "3.6 Implement `analyse_seating` in `spatial.py`": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505411711
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506441876
+      }
+    ],
+    "3.7 Write property tests for `analyse_seating`": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505411760
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506442023
+      }
+    ],
+    "3.8 Update `query.py` regex fallback for new intents": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505411893
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506442125
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794507261284
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794508040308
+      }
+    ],
+    "3.9 Update `llm.py` query plan schema for new intents": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505411978
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506442218
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794507900124
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794508041125
+      }
+    ],
+    "3.10 Add CORS middleware and `GET /api/scene/seating` endpoint to `main.py`": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505412037
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506442306
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794981463090
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794981723640
+      }
+    ],
+    "3.11 Add intent routing and context resolution to `main.py`": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505412111
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506442392
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794982064663
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794982625099
+      }
+    ],
+    "4. Checkpoint — Phase 2 complete": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505412160
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506442490
+      },
+      {
+        "executionId": "460410bf-484f-41bf-8fa4-65b123b23625",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794987104650
+      },
+      {
+        "executionId": "460410bf-484f-41bf-8fa4-65b123b23625",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794987195320
+      }
+    ],
+    "5.1 Implement `answer_with_llm` in `llm.py`": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505412218
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506442585
+      },
+      {
+        "executionId": "460410bf-484f-41bf-8fa4-65b123b23625",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794987195845
+      },
+      {
+        "executionId": "460410bf-484f-41bf-8fa4-65b123b23625",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794987277035
+      }
+    ],
+    "5.2 Update `parse_with_llm` to thread conversation history": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505412288
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506442683
+      },
+      {
+        "executionId": "460410bf-484f-41bf-8fa4-65b123b23625",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794987277459
+      },
+      {
+        "executionId": "460410bf-484f-41bf-8fa4-65b123b23625",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794987349632
+      }
+    ],
+    "5.3 Integrate `answer_with_llm` into `POST /api/query` in `main.py`": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505412346
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506442775
+      },
+      {
+        "executionId": "460410bf-484f-41bf-8fa4-65b123b23625",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794987350115
+      },
+      {
+        "executionId": "460410bf-484f-41bf-8fa4-65b123b23625",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794987444999
+      }
+    ],
+    "5.4 Wire four demo query flows end-to-end": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505412402
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506442866
+      },
+      {
+        "executionId": "460410bf-484f-41bf-8fa4-65b123b23625",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794987445495
+      },
+      {
+        "executionId": "460410bf-484f-41bf-8fa4-65b123b23625",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794987726617
+      }
+    ],
+    "6. Checkpoint — Phase 3 complete": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505412463
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506442956
+      },
+      {
+        "executionId": "460410bf-484f-41bf-8fa4-65b123b23625",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794987732386
+      },
+      {
+        "executionId": "460410bf-484f-41bf-8fa4-65b123b23625",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794987857646
+      }
+    ],
+    "7.1 Implement annotation click → context flow in `Viewer.tsx`": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505412522
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506443059
+      },
+      {
+        "executionId": "1319936e-cb0b-44e6-b4e4-fdfebed26a76",
+        "chatSessionId": "sess_4a151575-2749-481c-91ac-c57bf492bcf3",
+        "timestamp": 1794989278401
+      },
+      {
+        "executionId": "1319936e-cb0b-44e6-b4e4-fdfebed26a76",
+        "chatSessionId": "sess_4a151575-2749-481c-91ac-c57bf492bcf3",
+        "timestamp": 1794989331072
+      }
+    ],
+    "7.2 Implement action dispatch in `Viewer.tsx`": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505412580
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506443164
+      },
+      {
+        "executionId": "1319936e-cb0b-44e6-b4e4-fdfebed26a76",
+        "chatSessionId": "sess_4a151575-2749-481c-91ac-c57bf492bcf3",
+        "timestamp": 1794989339554
+      },
+      {
+        "executionId": "1319936e-cb0b-44e6-b4e4-fdfebed26a76",
+        "chatSessionId": "sess_4a151575-2749-481c-91ac-c57bf492bcf3",
+        "timestamp": 1794989416108
+      }
+    ],
+    "8. Checkpoint — Phase 4 complete": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505412639
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506443290
+      },
+      {
+        "executionId": "a85b7db5-98d1-404a-95fc-8e3f3a2fef0b",
+        "chatSessionId": "sess_6cc8b3b6-e690-44a0-b80e-0213d565905c",
+        "timestamp": 1794989488438
+      },
+      {
+        "executionId": "a85b7db5-98d1-404a-95fc-8e3f3a2fef0b",
+        "chatSessionId": "sess_6cc8b3b6-e690-44a0-b80e-0213d565905c",
+        "timestamp": 1794989547668
+      }
+    ],
+    "9.1 Rewrite `ragApi.ts` with updated contract": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505412697
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506443399
+      },
+      {
+        "executionId": "dd54bb5b-05fd-4915-b03f-bbe7cecad203",
+        "chatSessionId": "sess_1e6e0d7e-2223-4cf3-9f88-19158a562207",
+        "timestamp": 1794989571046
+      },
+      {
+        "executionId": "dd54bb5b-05fd-4915-b03f-bbe7cecad203",
+        "chatSessionId": "sess_1e6e0d7e-2223-4cf3-9f88-19158a562207",
+        "timestamp": 1794989655114
+      }
+    ],
+    "9.2 Write property test for `querySpatialApi` error propagation": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505412753
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506443505
+      },
+      {
+        "executionId": "dd54bb5b-05fd-4915-b03f-bbe7cecad203",
+        "chatSessionId": "sess_1e6e0d7e-2223-4cf3-9f88-19158a562207",
+        "timestamp": 1794989665680
+      },
+      {
+        "executionId": "dd54bb5b-05fd-4915-b03f-bbe7cecad203",
+        "chatSessionId": "sess_1e6e0d7e-2223-4cf3-9f88-19158a562207",
+        "timestamp": 1794989792202
+      }
+    ],
+    "9.3 Wire PhantomChat ↔ Viewer.tsx integration": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505412810
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506443604
+      },
+      {
+        "executionId": "dd54bb5b-05fd-4915-b03f-bbe7cecad203",
+        "chatSessionId": "sess_1e6e0d7e-2223-4cf3-9f88-19158a562207",
+        "timestamp": 1794989665874
+      },
+      {
+        "executionId": "dd54bb5b-05fd-4915-b03f-bbe7cecad203",
+        "chatSessionId": "sess_1e6e0d7e-2223-4cf3-9f88-19158a562207",
+        "timestamp": 1794989792621
+      }
+    ],
+    "9.4 Wire SceneExplorer and ObjectInspector to Viewer state": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505412890
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506443701
+      },
+      {
+        "executionId": "dd54bb5b-05fd-4915-b03f-bbe7cecad203",
+        "chatSessionId": "sess_1e6e0d7e-2223-4cf3-9f88-19158a562207",
+        "timestamp": 1794989799536
+      },
+      {
+        "executionId": "dd54bb5b-05fd-4915-b03f-bbe7cecad203",
+        "chatSessionId": "sess_1e6e0d7e-2223-4cf3-9f88-19158a562207",
+        "timestamp": 1794989872141
+      }
+    ],
+    "9.5 Wire TopNav backend probe to `backendConnected` state": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505412978
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506443789
+      },
+      {
+        "executionId": "dd54bb5b-05fd-4915-b03f-bbe7cecad203",
+        "chatSessionId": "sess_1e6e0d7e-2223-4cf3-9f88-19158a562207",
+        "timestamp": 1794989799760
+      },
+      {
+        "executionId": "dd54bb5b-05fd-4915-b03f-bbe7cecad203",
+        "chatSessionId": "sess_1e6e0d7e-2223-4cf3-9f88-19158a562207",
+        "timestamp": 1794989872420
+      }
+    ],
+    "10. Checkpoint — Phase 5 complete": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505413034
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506443876
+      },
+      {
+        "executionId": "7a5153fe-a018-4302-a8b1-cefa6ce589da",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1794989913483
+      },
+      {
+        "executionId": "7a5153fe-a018-4302-a8b1-cefa6ce589da",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1794989969380
+      }
+    ],
+    "11.1 Add vitest and fast-check to the frontend project": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505413093
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506443964
+      }
+    ],
+    "11.2 Write frontend property-based tests": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505413147
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506444050
+      }
+    ],
+    "11.3 Write frontend unit/example tests": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505413208
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506444150
+      }
+    ],
+    "11.4 Write backend unit tests for new spatial functions": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505413259
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506444249
+      }
+    ],
+    "11.5 Write property tests for backend spatial functions": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505413323
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506444345
+      }
+    ],
+    "11.6 Write backend integration tests": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505413371
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506444439
+      }
+    ],
+    "11.7 Write `README.md` at workspace root": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505413428
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506444535
+      }
+    ],
+    "12. Final checkpoint — Ensure all tests pass": [
+      {
+        "executionId": "f1533e48-fe5d-4513-8863-27ff25d541cb",
+        "chatSessionId": "sess_5db808c4-cc02-43e2-b19e-36db50715c44",
+        "timestamp": 1794505413480
+      },
+      {
+        "executionId": "98fcf023-e42c-4f5f-8f9b-4c6c42fc9593",
+        "chatSessionId": "sess_5eeeba8c-cd82-4be4-9024-34e3e7ab91d2",
+        "timestamp": 1794506444678
+      }
+    ],
+    "1. Phase 1 — Frontend Redesign": [
+      {
+        "executionId": "deae25d9-bd32-4c17-983b-d88917652f57",
+        "chatSessionId": "sess_a2217fe8-50a0-4a38-9c38-f61bbac2c015",
+        "timestamp": 1794980126422
+      }
+    ],
+    "3.2 Correct spatial constants and `on_surface` to viewer-world axes in `spatial.py`": [
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980328133
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980340215
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980402576
+      }
+    ],
+    "3.4 Correct `around` in `spatial.py` to XZ angles": [
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980328428
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980668939
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980829518
+      }
+    ],
+    "3.6 Implement `analyse_seating` in `spatial.py` (OBB association, ambiguity, sofa exclusion, side classification)": [
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980328679
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980844107
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794981143358
+      }
+    ],
+    "3.7 Write tests for `analyse_seating`": [
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980328799
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794981462969
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794981723860
+      }
+    ],
+    "3.12 Implement the geometric distance engine in `spatial.py`": [
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980328917
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980419561
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980649812
+      }
+    ],
+    "3.13 Implement `inside`, `touching`, `above_below`, `on_top_of` in `spatial.py`": [
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980329035
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980844255
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794981142528
+      }
+    ],
+    "3.14 Implement `between`, `compare` and object-relative `directional` in `spatial.py`": [
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980329160
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794981155937
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794981453897
+      }
+    ],
+    "3.15 Improve `around` evidence and seating classification": [
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980329282
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794981732477
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794982026027
+      }
+    ],
+    "3.16 Implement composable query plans in new `backend/app/planner.py`": [
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980329399
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794982064505
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794982625334
+      }
+    ],
+    "3.17 Implement the lightweight scene graph in new `backend/app/scene_graph.py`": [
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980329536
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794981463214
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794981724818
+      }
+    ],
+    "3.18 Integrate new operations and evidence across models, LLM schema, regex fallback and API": [
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980329659
+      },
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794982631436
+      },
+      {
+        "executionId": "d867e6c4-0809-4eee-933e-cb8641b11f9a",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794985755805
+      },
+      {
+        "executionId": "d867e6c4-0809-4eee-933e-cb8641b11f9a",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794986417713
+      }
+    ],
+    "3.19 Add the comprehensive synthetic geometry test suite": [
+      {
+        "executionId": "0f10a313-01c2-47b2-9032-6a80c5c86721",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794980329822
+      },
+      {
+        "executionId": "d867e6c4-0809-4eee-933e-cb8641b11f9a",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794986423714
+      },
+      {
+        "executionId": "d867e6c4-0809-4eee-933e-cb8641b11f9a",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794987047807
+      }
+    ],
+    "3. Phase 2 — Spatial Intelligence Engine": [
+      {
+        "executionId": "d867e6c4-0809-4eee-933e-cb8641b11f9a",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794987048025
+      }
+    ],
+    "5. Phase 3 — Conversational Assistant": [
+      {
+        "executionId": "460410bf-484f-41bf-8fa4-65b123b23625",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794987726829
+      }
+    ],
+    "3.20 Make catalog loading scene-aware so the real scene loads at runtime": [
+      {
+        "executionId": "dbb5dfc0-a889-459d-9e82-a36f6140e253",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794988894416
+      },
+      {
+        "executionId": "dbb5dfc0-a889-459d-9e82-a36f6140e253",
+        "chatSessionId": "sess_27d57b22-d087-41c4-b9ca-f3099a3d8f5f",
+        "timestamp": 1794989140855
+      }
+    ],
+    "7. Phase 4 — Interactive Viewer Integration": [
+      {
+        "executionId": "1319936e-cb0b-44e6-b4e4-fdfebed26a76",
+        "chatSessionId": "sess_4a151575-2749-481c-91ac-c57bf492bcf3",
+        "timestamp": 1794989416318
+      }
+    ],
+    "9. Phase 5 — Frontend/Backend Integration": [
+      {
+        "executionId": "dd54bb5b-05fd-4915-b03f-bbe7cecad203",
+        "chatSessionId": "sess_1e6e0d7e-2223-4cf3-9f88-19158a562207",
+        "timestamp": 1794989872527
+      }
+    ]
+  }
+}

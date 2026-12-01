@@ -1,0 +1,43 @@
+# Render Blueprint for the PhantomSplat API. In the Render dashboard: New > Blueprint, pick this repository.
+# Secrets (sync: false) are entered in the dashboard and never stored in git.
+services:
+  - type: web
+    name: phantomsplat-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: APP_ENV
+        value: production
+      - key: STORAGE_BACKEND
+        value: b2
+      - key: B2_KEY_ID
+        sync: false
+      - key: B2_APPLICATION_KEY
+        sync: false
+      - key: B2_BUCKET
+        value: phantomsplat-scenes
+      - key: B2_ENDPOINT_URL
+        value: https://s3.us-east-005.backblazeb2.com
+      - key: B2_REGION
+        value: us-east-005
+      - key: B2_ASSET_PREFIX
+        value: assets/
+      - key: PRESIGN_EXPIRY_SECONDS
+        value: "3600"
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DEMO_SCENE_ID
+        value: 0001_839920

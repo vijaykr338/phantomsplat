@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local environment files (the .example file is the template)
+.env
+.env.*
+!.env.example

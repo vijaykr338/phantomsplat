@@ -1,0 +1,117 @@
+{
+  "pbtResults": {
+    "1. Write bug condition exploration test": {
+      "status": "passed",
+      "failingExample": "Case 1 (fast-check): counterexample [0,0,[{\"mx\":1,\"my\":0}]] - press at hitbox centre then movementX:1 leaves look.yaw unchanged. Case 3: 389 of 1000 random presses select an object with no hitbox under cursor; case 2b: 1271 of 1271 grid pixels select a single 1 m box. Case 4a: press in placement mode calls onPlace immediately; 4b yaw unchanged. 5a/5b/5c: activeElement stays textarea, 'w' stays in pressedKeys. Case 6: yaw after fly-to -2.99 vs user's -1.57.",
+      "lastRunTimestamp": 1794992899513
+    }
+  },
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "fcd654ca-e455-4cb9-bdaa-4b39a49f421e",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1794992448660
+      },
+      {
+        "executionId": "fcd654ca-e455-4cb9-bdaa-4b39a49f421e",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1794992468726
+      },
+      {
+        "executionId": "fcd654ca-e455-4cb9-bdaa-4b39a49f421e",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1794992929933
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "fcd654ca-e455-4cb9-bdaa-4b39a49f421e",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1794992448761
+      },
+      {
+        "executionId": "fcd654ca-e455-4cb9-bdaa-4b39a49f421e",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1794992937547
+      }
+    ],
+    "3.1 Fix input handling in `src/engine/viewerInput.ts` and `src/hooks/useViewerEngine.ts`": [
+      {
+        "executionId": "fcd654ca-e455-4cb9-bdaa-4b39a49f421e",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1794992448871
+      }
+    ],
+    "3.2 Remove the Scene Library": [
+      {
+        "executionId": "fcd654ca-e455-4cb9-bdaa-4b39a49f421e",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1794992448945
+      }
+    ],
+    "3.3 Reduce 3D label clutter": [
+      {
+        "executionId": "fcd654ca-e455-4cb9-bdaa-4b39a49f421e",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1794992449003
+      }
+    ],
+    "3.4 Rebuild the layout and component markup": [
+      {
+        "executionId": "fcd654ca-e455-4cb9-bdaa-4b39a49f421e",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1794992449059
+      }
+    ],
+    "3.5 Rebuild the stylesheets from scratch": [
+      {
+        "executionId": "fcd654ca-e455-4cb9-bdaa-4b39a49f421e",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1794992449119
+      }
+    ],
+    "3.6 Verify bug condition exploration test now passes": [
+      {
+        "executionId": "fcd654ca-e455-4cb9-bdaa-4b39a49f421e",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1794992449178
+      }
+    ],
+    "3.7 Verify preservation tests still pass": [
+      {
+        "executionId": "fcd654ca-e455-4cb9-bdaa-4b39a49f421e",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1794992449237
+      }
+    ],
+    "3.8 Write property-based tests for press and key sequences": [
+      {
+        "executionId": "fcd654ca-e455-4cb9-bdaa-4b39a49f421e",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1794992449299
+      }
+    ],
+    "3.9 Write integration tests with stubbed engine and data": [
+      {
+        "executionId": "fcd654ca-e455-4cb9-bdaa-4b39a49f421e",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1794992449387
+      }
+    ],
+    "3.10 Run the manual layout and browser smoke checklist": [
+      {
+        "executionId": "fcd654ca-e455-4cb9-bdaa-4b39a49f421e",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1794992449448
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "fcd654ca-e455-4cb9-bdaa-4b39a49f421e",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1794992449507
+      }
+    ]
+  }
+}

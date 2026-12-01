@@ -1,5 +1,6 @@
 import { annotationFromRecord } from './boundingBoxUtils'
 import type { GroundTruthAnnotation, GroundTruthRecord } from './types'
+import { fetchAssetJson } from '../api/assetFetch'
 import type { GroundTruthLoadReport } from '../engine/ingest/types'
 
 const isPoint = (value: unknown): value is GroundTruthRecord['bounding_box'][number] => {
@@ -23,19 +24,15 @@ const isRecord = (value: unknown): value is GroundTruthRecord => {
 }
 
 export async function loadGroundTruth(
-  url = '/assets/labels.json',
+  url: string,
   rotationX: number,
 ): Promise<GroundTruthAnnotation[]> {
   const report = await loadGroundTruthReport(url)
   return report.records.map((record) => annotationFromRecord(record, rotationX))
 }
 
-export async function loadGroundTruthReport(
-  url = '/assets/labels.json',
-): Promise<GroundTruthLoadReport> {
-  const response = await fetch(url)
-  if (!response.ok) throw new Error(`Unable to load ground truth (HTTP ${response.status}).`)
-  const parsed: unknown = await response.json()
+export async function loadGroundTruthReport(url: string): Promise<GroundTruthLoadReport> {
+  const parsed = await fetchAssetJson(url, 'the object annotations')
   if (!Array.isArray(parsed)) throw new Error('Ground truth must be a JSON array.')
   const validRecords = parsed.filter(isRecord)
   const knownRoomRecordCount = parsed.filter((item) => {

@@ -1,0 +1,195 @@
+/*
+ * App shell: every region owns its own grid cell, so panels never overlap each other
+ * or the 3D canvas. The canvas lives only in .stage.
+ */
+.app-shell {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: var(--sidebar-left) minmax(0, 1fr) var(--sidebar-right);
+  grid-template-rows: var(--header-h) minmax(0, 1fr) var(--footer-h);
+  grid-template-areas:
+    'header header header'
+    'left   stage  right'
+    'footer footer footer';
+  gap: var(--gap);
+  padding: var(--gap);
+  overflow: hidden;
+}
+
+.app-shell > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+.topbar { grid-area: header; }
+.sidebar--left { grid-area: left; }
+.stage { grid-area: stage; }
+.sidebar--right { grid-area: right; }
+.statusbar { grid-area: footer; }
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #0c0d13;
+}
+
+.stage__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.stage__canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.stage__toasts {
+  position: absolute;
+  top: var(--gap);
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  gap: 6px;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--gap));
+  transform: translateX(-50%);
+}
+
+/* Top bar */
+.topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--gap);
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.topbar__brand h1 {
+  font-size: var(--fs-lg);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.topbar__brand p {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+
+.topbar__logo {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #d4ccff 0%, var(--accent) 45%, #3a2f8f 100%);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.topbar__scene {
+  max-width: 28vw;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Status bar */
+.statusbar {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+  overflow: hidden;
+}
+
+.controls-guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 18px;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.controls-guide li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.controls-guide li span {
+  color: var(--text-faint);
+}
+
+/* Medium screens */
+@media (max-width: 1279px) {
+  :root {
+    --sidebar-left: 240px;
+    --sidebar-right: 300px;
+  }
+  .topbar__scene { display: none; }
+  .topbar { grid-template-columns: minmax(0, 1fr) auto; }
+}
+
+/* Small screens: a single scrolling column */
+@media (max-width: 959px) {
+  .app-shell {
+    position: static;
+    min-height: 100dvh;
+    height: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(48dvh, auto) auto auto;
+    grid-template-areas:
+      'header header'
+      'stage  stage'
+      'left   right'
+      'footer footer';
+    overflow: visible;
+  }
+  .stage { min-height: 48dvh; }
+  .sidebar { max-height: 70dvh; }
+  .topbar { grid-template-columns: 1fr; padding: 8px 12px; }
+  .topbar__actions { justify-content: flex-start; flex-wrap: wrap; }
+  .topbar__brand p { display: none; }
+}
+
+@media (max-width: 559px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'header' 'stage' 'left' 'right' 'footer';
+  }
+}

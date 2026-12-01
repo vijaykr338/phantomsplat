@@ -276,9 +276,9 @@ export function parseSpatialIndex(
 }
 
 export async function loadSpatialIndex(
-  metadataUrl = '/data/viewer_metadata.json',
-  binaryUrl = '/data/gaussian_supports.bin',
-  sceneUrl = '/assets/scene.ply',
+  metadataUrl: string,
+  binaryUrl: string,
+  sceneUrl: string,
 ): Promise<LoadedSpatialIndex> {
   const [metadataResponse, binaryResponse, sceneGaussianCount] = await Promise.all([
     fetch(metadataUrl),

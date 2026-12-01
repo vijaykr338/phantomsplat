@@ -1,0 +1,7 @@
+public/assets
+public/data
+node_modules
+dist
+.env
+.env.*
+!.env.example

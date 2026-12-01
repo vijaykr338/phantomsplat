@@ -1,0 +1,297 @@
+.chat-panel {
+  flex: 1 1 0;
+  min-height: 260px;
+}
+
+.chat-context {
+  flex: none;
+  color: var(--accent-strong);
+  font-size: var(--fs-xs);
+}
+
+.chat-history {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.chat-empty-text {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.chat-turn {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 92%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-raised);
+  font-size: var(--fs-sm);
+}
+
+.user-turn {
+  align-self: flex-end;
+  border-color: var(--accent-ring);
+  background: var(--accent-soft);
+}
+
+.assistant-turn {
+  align-self: flex-start;
+}
+
+.chat-turn-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-faint);
+  font-size: 10.5px;
+}
+
+.chat-turn-content {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.chat-loading .chat-turn-content {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.chat-error {
+  color: #fecaca;
+  font-size: var(--fs-sm);
+}
+
+.chat-results,
+.chat-clarification {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.chat-suggestions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-height: 76px;
+  overflow-y: auto;
+}
+
+.chat-form {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.chat-form .btn {
+  min-width: 56px;
+}
+
+/* ---------- Spatial evidence ("the receipts") ---------- */
+.evidence {
+  margin-top: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  font-size: var(--fs-xs);
+}
+
+.evidence > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 6px 8px;
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+.evidence > summary::-webkit-details-marker {
+  display: none;
+}
+
+.evidence > summary::before {
+  content: '▸';
+  color: var(--text-faint);
+}
+
+.evidence[open] > summary::before {
+  content: '▾';
+}
+
+.evidence > summary:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: -2px;
+}
+
+.evidence__meta {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.evidence section {
+  padding: 6px 8px 8px;
+  border-top: 1px solid var(--border);
+}
+
+.evidence h4 {
+  margin: 0 0 4px;
+  color: var(--text-faint);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.evidence p {
+  margin: 0;
+}
+
+.evidence__warn {
+  margin: 0;
+  padding: 6px 8px;
+  border-top: 1px solid var(--border);
+  color: var(--warn);
+}
+
+.evidence-missing {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.evidence__steps {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.evidence__steps li {
+  color: var(--text);
+}
+
+.evidence__steps li.empty {
+  color: var(--warn);
+}
+
+.evidence__steps li.skipped {
+  color: var(--text-faint);
+}
+
+.evidence__count {
+  margin-left: 8px;
+  color: var(--text-muted);
+}
+
+.evidence__groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.evidence__groups li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.evidence__groups b {
+  margin-left: 4px;
+}
+
+.evidence__table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.evidence__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.evidence__table th {
+  padding: 2px 6px 4px 0;
+  color: var(--text-faint);
+  font-weight: 600;
+  text-align: left;
+}
+
+.evidence__table td {
+  padding: 2px 6px 2px 0;
+  border-top: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.evidence__table tr.unmatched td {
+  color: var(--text-faint);
+}
+
+.evidence__ambiguities {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  color: var(--warn);
+}
+
+/* ---------- Camera distance slider (chat) ---------- */
+.distance-slider {
+  display: grid;
+  flex: none;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  font-size: var(--fs-xs);
+}
+
+.distance-slider label {
+  color: var(--text-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.distance-slider__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+}
+
+.distance-slider__row input[type='range'] {
+  flex: 1 1 auto;
+  min-width: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.distance-slider__row output {
+  min-width: 34px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  text-align: right;
+}
+
+.distance-slider input[type='range']:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 2px;
+}
