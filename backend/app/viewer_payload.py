@@ -39,6 +39,9 @@ _ASSOCIATED_PREDICATES = {"seated_at", "around"}
 # like the measured gap is contact-level noise, so the badge names the relation (the value stays in `distance_m`).
 _DISTANCE_BADGE_PREDICATES = {"near", "nearest", "distance"}
 
+# False: a query only highlights; the camera stays where the user left it. Auto-focus could fly outside the splat.
+AUTO_FOCUS = False
+
 MAX_EDGES = 60
 MAX_MEASUREMENTS = 40
 
@@ -49,6 +52,8 @@ def attach_viewer_payload(response: QueryResponse, by_id: Mapping[str, SceneObje
     evidence = response.evidence or {}
     relations = [item for item in (evidence.get("relations") or []) if isinstance(item, dict)]
 
+    if not AUTO_FOCUS:
+        response.actions = [action for action in response.actions if not isinstance(action, FocusAction)]
     response.spatial_evidence = _build_evidence(response, relations)
     response.focus_ids = [
         action.object_id for action in response.actions if isinstance(action, FocusAction) and action.object_id in known

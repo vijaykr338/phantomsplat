@@ -52,7 +52,6 @@ from .spatial import (
     BETWEEN_LATERAL_TOLERANCE,
     BETWEEN_MAX_PAIRS,
     NEAR_DEFAULT_RADIUS,
-    ON_SURFACE_VERTICAL_TOLERANCE,
     VERTICAL_RELATION_TOLERANCE,
     aabb_surface_distance,
     above_below_evidence,
@@ -60,6 +59,8 @@ from .spatial import (
     around,
     around_evidence,
     between_sets_evidence,
+    carried_evidence,
+    stack_split,
     bbox_surface_distance,
     center_distance,
     compare_evidence,
@@ -67,12 +68,13 @@ from .spatial import (
     inside_evidence,
     load_catalog,
     obb_surface_distance,
-    on_surface,
+    on_surface_evidence,
     on_top_of_evidence,
     overlaps,
     penetration_depth,
     resolve_catalog,
     surface_distance_with_method,
+    surface_stack_details,
     touching_evidence,
 )
 
@@ -338,43 +340,48 @@ def list_objects(
     room: str | None = None,
     limit: int = Query(default=100, ge=1, le=1000),
 ):
-    label_key = canonical_key(label) if label else None
-    items = [
-        item for item in OBJECTS
-        if (not label_key or canonical_key(item.label) == label_key) and (not room or item.room_id == room)
-    ]
-    return [result(item) for item in items[:limit]]
+    with _scene_lock:
+        label_key = canonical_key(label) if label else None
+        items = [
+            item for item in OBJECTS
+            if (not label_key or canonical_key(item.label) == label_key) and (not room or item.room_id == room)
+        ]
+        return [result(item) for item in items[:limit]]
 
 
 @app.get("/api/scene/objects/{object_id}", response_model=dict)
 def get_object(object_id: str):
-    item = BY_ID.get(object_id)
-    if item is None:
-        raise HTTPException(status_code=404, detail=f"Unknown object ID: {object_id}")
-    return item.model_dump()
+    with _scene_lock:
+        item = BY_ID.get(object_id)
+        if item is None:
+            raise HTTPException(status_code=404, detail=f"Unknown object ID: {object_id}")
+        return item.model_dump()
 
 
 @app.get("/api/scene/objects/{object_id}/neighbors", response_model=list[QueryResult])
 def neighbors(object_id: str, radius: float = Query(default=1.0, gt=0)):
-    reference = BY_ID.get(object_id)
-    if reference is None:
-        raise HTTPException(status_code=404, detail=f"Unknown object ID: {object_id}")
-    found = [
-        result(item, bbox_surface_distance(reference, item))
-        for item in OBJECTS
-        if item.object_id != object_id and bbox_surface_distance(reference, item) <= radius
-    ]
-    return sorted(found, key=lambda item: item.distance or 0)
+    with _scene_lock:
+        reference = BY_ID.get(object_id)
+        if reference is None:
+            raise HTTPException(status_code=404, detail=f"Unknown object ID: {object_id}")
+        found = [
+            result(item, bbox_surface_distance(reference, item))
+            for item in OBJECTS
+            if item.object_id != object_id and bbox_surface_distance(reference, item) <= radius
+        ]
+        return sorted(found, key=lambda item: item.distance or 0)
 
 
 @app.get("/api/scene/rooms", response_model=list[dict])
 def list_rooms():
-    return [room.model_dump() for room in ROOMS]
+    with _scene_lock:
+        return [room.model_dump() for room in ROOMS]
 
 
 @app.get("/api/scene/seating", response_model=list[SeatingResult])
 def scene_seating():
-    return analyse_seating(OBJECTS)
+    with _scene_lock:
+        return analyse_seating(OBJECTS)
 
 
 _HISTORY_LIMIT = 10  # prior conversation turns passed to the LLM
@@ -579,16 +586,7 @@ def _overlap_evidence(item: SceneObject, reference: SceneObject) -> tuple[bool, 
 
 
 def _on_surface_evidence(item: SceneObject, reference: SceneObject) -> tuple[bool, RelationEvidence]:
-    matched = on_surface(item, reference)
-    return matched, RelationEvidence(
-        subject_id=item.object_id,
-        predicate="on_surface",
-        reference_id=reference.object_id,
-        matched=matched,
-        tolerance=ON_SURFACE_VERTICAL_TOLERANCE,
-        geometry_method="aabb",
-        measurements={"vertical_gap": item.min[1] - reference.max[1]},
-    )
+    return on_surface_evidence(item, reference)
 
 
 def _evaluate_predicate(plan: QueryPlan, item: SceneObject, reference: SceneObject) -> tuple[bool, RelationEvidence]:
@@ -617,7 +615,8 @@ def _evaluate_predicate(plan: QueryPlan, item: SceneObject, reference: SceneObje
 # Tried in order when a "near" question gives no distance and nothing is within NEAR_DEFAULT_RADIUS.
 NEAR_WIDENED_RADII = (4.0, 8.0, 16.0, 32.0)
 
-_PREDICATE_INTENTS = {"directional", "overlap", "on_surface", "inside", "touching", "above_below", "on_top_of"}
+_PREDICATE_INTENTS = {"directional", "overlap", "inside", "touching", "above_below"}
+_SURFACE_INTENTS = {"on_surface", "on_top_of"}
 
 
 def _route_reference(plan: QueryPlan) -> QueryResponse:
@@ -739,6 +738,21 @@ def _route_reference(plan: QueryPlan) -> QueryResponse:
                 "largest_gap_deg": detail["largest_gap_deg"],
                 "radius": effective_radius,
             }
+        elif plan.intent in _SURFACE_INTENTS:
+            assert reference is not None
+            # Computed over the whole scene: the bowl holding a fruit may not be one of the requested targets.
+            carried = [(member, surface_stack_details(member, OBJECTS)) for member in references]
+            for item in candidates:
+                for member, details in carried:
+                    detail = details.get(item.object_id)
+                    if detail is not None:
+                        level, supporter = detail
+                        matches.append((item, None))
+                        relations.append(carried_evidence(plan.intent, item, member, level, supporter))
+                        nearest_reference[item.object_id] = member.object_id
+                        break
+            if len(references) == 1:
+                focus_id = reference.object_id
         elif plan.intent in _PREDICATE_INTENTS:
             assert reference is not None
             for item in candidates:
@@ -749,8 +763,6 @@ def _route_reference(plan: QueryPlan) -> QueryResponse:
                         relations.append(evidence)
                         nearest_reference[item.object_id] = member.object_id
                         break
-            if plan.intent == "on_surface" and len(references) == 1:
-                focus_id = reference.object_id
         else:
             matches = [(item, None) for item in candidates]
     except ValueError as exc:  # e.g. distance_metric="obb_surface" for an object without an upright box
@@ -762,6 +774,13 @@ def _route_reference(plan: QueryPlan) -> QueryResponse:
         )
     distances = {item.object_id: distance for item, distance in matches if distance is not None}
     answer: str | None = near_answer
+    if plan.intent in _SURFACE_INTENTS and matches:
+        direct, stacked = stack_split(relations)
+        extra.update(direct_count=direct, stacked_count=stacked)
+        answer = (
+            f"Found {len(matches)} matching object(s): {direct} directly on the surface, "
+            f"{stacked} stacked on or inside another object."
+        )
     if plan.intent == "around" and not matches and reference is not None:
         classification = extra["around"]["classification"]  # type: ignore[index]
         answer = f"Nothing is around {reference.object_id} within {effective_radius} m ({classification})."

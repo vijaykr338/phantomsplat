@@ -11,6 +11,11 @@ from .models import ComparisonSpec, RelationEvidence, SceneObject, SceneRoom, Se
 
 # Spatial relationship constants
 ON_SURFACE_VERTICAL_TOLERANCE: float = 0.15
+# How far an object's bottom may sit BELOW the support's box top. Annotated boxes are loose, and a raised part
+# of a table (a turntable) lifts the box top above the rim where plates rest.
+ON_SURFACE_SINK_TOLERANCE: float = 0.10
+# Stacked objects (fruit in a bowl on a tray): gap allowed above the supporting object's box.
+STACK_GAP_MAX: float = 0.05
 NEAR_DEFAULT_RADIUS: float = 2.0
 AROUND_DEFAULT_RADIUS: float = 2.0
 SEATING_CHAIR_TABLE_RADIUS: float = float(os.environ.get("SEATING_RADIUS", "1.5"))
@@ -20,7 +25,14 @@ PENETRATION_TOLERANCE: float = 0.05
 VERTICAL_RELATION_TOLERANCE: float = 0.05
 SUPPORT_GAP_MIN: float = -0.03
 SUPPORT_GAP_MAX: float = 0.15
-SUPPORT_FOOTPRINT_OVERLAP_MIN: float = 0.25
+# Minimum fraction of an object's horizontal footprint that must overlap its support.
+# Override with SUPPORT_FOOTPRINT_OVERLAP_MIN (a ratio in (0, 1]) when tuning a dataset.
+try:
+    SUPPORT_FOOTPRINT_OVERLAP_MIN: float = float(os.environ.get("SUPPORT_FOOTPRINT_OVERLAP_MIN", "0.25"))
+except ValueError as exc:
+    raise ValueError("SUPPORT_FOOTPRINT_OVERLAP_MIN must be a number in (0, 1].") from exc
+if not 0.0 < SUPPORT_FOOTPRINT_OVERLAP_MIN <= 1.0:
+    raise ValueError("SUPPORT_FOOTPRINT_OVERLAP_MIN must be in (0, 1].")
 BETWEEN_LATERAL_TOLERANCE: float = 0.5
 SEATING_AMBIGUITY_TOLERANCE: float = 0.05
 OBB_VALIDATION_TOLERANCE: float = 1e-3
@@ -437,38 +449,85 @@ def above_below(
     return above_below_evidence(subject, reference)[0]
 
 
-def on_top_of_evidence(subject: SceneObject, support: SceneObject) -> tuple[bool, RelationEvidence]:
+def _support_relation_evidence(
+    subject: SceneObject,
+    support: SceneObject,
+    *,
+    predicate: str,
+    bottom_min: float,
+    bottom_max: float,
+) -> tuple[bool, RelationEvidence]:
+    """Shared support test used for direct tabletop and nested/stacked objects.
+
+    The subject bottom must fall inside the supplied viewer-world Y interval. In XZ,
+    at least SUPPORT_FOOTPRINT_OVERLAP_MIN of the SUBJECT footprint must overlap the
+    support footprint, and the subject footprint centre must also be over the support.
+    Keeping the centre guard rejects marginal edge intersections; the overlap ratio
+    prevents centre containment alone from admitting mostly unsupported objects.
+    """
     if subject.object_id == support.object_id:
-        return False, _same_object_evidence(subject, support, "on_top_of")
+        return False, _same_object_evidence(subject, support, predicate)
+
     gap = subject.min[1] - support.max[1]
-    subject_footprint = _footprint_xz(subject)
-    subject_area = polygon_area(subject_footprint)
-    ratio = footprint_overlap_area(subject, support) / subject_area if subject_area > 0 else 0.0
+    subject_area = polygon_area(_footprint_xz(subject))
+    overlap_area = footprint_overlap_area(subject, support)
+    ratio = overlap_area / subject_area if subject_area > _GEOMETRY_EPSILON else 0.0
     center_supported = point_in_polygon(_footprint_center_xz(subject), _footprint_xz(support))
-    matched = (
-        SUPPORT_GAP_MIN - _PREDICATE_EPS <= gap <= SUPPORT_GAP_MAX + _PREDICATE_EPS
-        and ratio >= SUPPORT_FOOTPRINT_OVERLAP_MIN - _PREDICATE_EPS
-        and center_supported
-    )
+    vertical_supported = bottom_min - _PREDICATE_EPS <= subject.min[1] <= bottom_max + _PREDICATE_EPS
+    overlap_supported = ratio + _PREDICATE_EPS >= SUPPORT_FOOTPRINT_OVERLAP_MIN
+    matched = vertical_supported and overlap_supported and center_supported
+
     use_obb = subject.obb is not None and support.obb is not None
+    method = "polygon_clip_xz"
     return matched, RelationEvidence(
         subject_id=subject.object_id,
-        predicate="on_top_of",
+        predicate=predicate,
         reference_id=support.object_id,
         matched=matched,
         tolerance=SUPPORT_FOOTPRINT_OVERLAP_MIN,
-        geometry_method="polygon_clip_xz",
+        geometry_method=method,
         fallback=None if use_obb else "obb_unavailable→aabb",
         measurements={
             "vertical_gap": gap,
+            "bottom_y": subject.min[1],
+            "support_bottom_min": bottom_min,
+            "support_bottom_max": bottom_max,
+            "footprint_overlap_area": overlap_area,
             "footprint_overlap_ratio": ratio,
+            "footprint_overlap_threshold": SUPPORT_FOOTPRINT_OVERLAP_MIN,
             "center_supported": 1.0 if center_supported else 0.0,
+            "vertical_supported": 1.0 if vertical_supported else 0.0,
+            "overlap_supported": 1.0 if overlap_supported else 0.0,
         },
     )
 
 
+def on_surface_evidence(subject: SceneObject, reference: SceneObject) -> tuple[bool, RelationEvidence]:
+    """Direct support on a reference's top, allowing annotation sink and small reconstruction gaps."""
+    top = reference.max[1]
+    return _support_relation_evidence(
+        subject,
+        reference,
+        predicate="on_surface",
+        bottom_min=top - ON_SURFACE_SINK_TOLERANCE,
+        bottom_max=top + ON_SURFACE_VERTICAL_TOLERANCE,
+    )
+
+
+def on_top_of_evidence(subject: SceneObject, support: SceneObject) -> tuple[bool, RelationEvidence]:
+    """Strict top-of predicate using the shared footprint and vertical support calculation."""
+    top = support.max[1]
+    return _support_relation_evidence(
+        subject,
+        support,
+        predicate="on_top_of",
+        bottom_min=top + SUPPORT_GAP_MIN,
+        bottom_max=top + SUPPORT_GAP_MAX,
+    )
+
+
 def on_top_of(subject: SceneObject, support: SceneObject) -> bool:
-    """Support test: vertical gap in [SUPPORT_GAP_MIN, SUPPORT_GAP_MAX], enough footprint overlap, centre over support."""
+    """True when vertical alignment, footprint overlap and centre support all pass."""
     return on_top_of_evidence(subject, support)[0]
 
 
@@ -809,24 +868,118 @@ def directional(
 
 
 def on_surface(subject: SceneObject, reference: SceneObject) -> bool:
-    """Check if subject object is resting on the surface of reference object."""
-    # Identity guard: return False when subject and reference are the same object
-    if subject.object_id == reference.object_id:
-        return False
+    """True when the subject is directly supported by the reference's top surface."""
+    return on_surface_evidence(subject, reference)[0]
 
-    # Viewer-world axes: X right, Y up, Z forward. Vertical is Y; horizontal plane is XZ.
-    # Vertical proximity (Y axis): subject's floor must be in the closed range
-    # [reference.max[1], reference.max[1] + ON_SURFACE_VERTICAL_TOLERANCE]
-    y_bottom = subject.min[1]
-    y_surface_top = reference.max[1]
-    if not (y_surface_top <= y_bottom <= y_surface_top + ON_SURFACE_VERTICAL_TOLERANCE):
-        return False
 
-    # Horizontal footprint overlap (XZ plane), strict inequalities
-    x_overlap = subject.min[0] < reference.max[0] and subject.max[0] > reference.min[0]
-    z_overlap = subject.min[2] < reference.max[2] and subject.max[2] > reference.min[2]
+def surface_stack_details(reference: SceneObject, objects: list[SceneObject]) -> dict[str, tuple[int, SceneObject]]:
+    """Return each carried object as ``id -> (stack level, immediate supporting object)``.
 
-    return x_overlap and z_overlap
+    Objects are processed from low to high. A candidate is attached to the deepest
+    already-carried object that geometrically supports it; only when no such parent
+    exists is it attached directly to the requested reference. This prevents a bowl
+    or fruit sitting on a tray from also being misclassified as directly on the table
+    merely because its bounding box is still within the table's vertical tolerance.
+    """
+    others = sorted(
+        (obj for obj in objects if obj.object_id != reference.object_id),
+        key=lambda obj: (obj.min[1], obj.object_id),
+    )
+    details: dict[str, tuple[int, SceneObject]] = {}
+    objects_by_id = {obj.object_id: obj for obj in others}
+
+    for item in others:
+        possible_parents: list[tuple[int, float, float, str, SceneObject]] = []
+        # Only previously established members can support a nested member. The strict
+        # bottom-height ordering prevents cycles between overlapping annotations.
+        for support_id, (support_level, _) in details.items():
+            support = objects_by_id[support_id]
+            if support.min[1] >= item.min[1] - _PREDICATE_EPS:
+                continue
+            matched, _ = _support_relation_evidence(
+                item,
+                support,
+                predicate="on_top_of",
+                bottom_min=support.min[1] - CONTACT_TOLERANCE,
+                bottom_max=support.max[1] + STACK_GAP_MAX,
+            )
+            if matched:
+                support_area = polygon_area(_footprint_xz(support))
+                possible_parents.append((support_level, support.min[1], -support_area, support_id, support))
+
+        if possible_parents:
+            # Prefer the deepest known support; ties prefer the higher and then smaller
+            # footprint, which is usually the most specific containing/supporting object.
+            _, _, _, parent_id, parent = max(possible_parents, key=lambda entry: entry[:4])
+            parent_level = details[parent_id][0]
+            details[item.object_id] = (parent_level + 1, parent)
+            continue
+
+        if on_surface(item, reference):
+            details[item.object_id] = (1, reference)
+
+    return details
+
+
+def surface_stack(reference: SceneObject, objects: list[SceneObject]) -> dict[str, int]:
+    """Compatibility view: object_id -> level (1 = directly on reference, 2+ = nested/stacked)."""
+    return {object_id: level for object_id, (level, _) in surface_stack_details(reference, objects).items()}
+
+
+def carried_evidence(
+    predicate: str,
+    subject: SceneObject,
+    reference: SceneObject,
+    level: int,
+    supporter: SceneObject | None = None,
+) -> RelationEvidence:
+    """Evidence for a carried item, measured against its immediate support while retaining the root reference."""
+    actual_support = supporter or reference
+    if level <= 1:
+        matched, measured = on_surface_evidence(subject, actual_support)
+    else:
+        matched, measured = _support_relation_evidence(
+            subject,
+            actual_support,
+            predicate="on_top_of",
+            bottom_min=actual_support.min[1] - CONTACT_TOLERANCE,
+            bottom_max=actual_support.max[1] + STACK_GAP_MAX,
+        )
+    measurements = dict(measured.measurements)
+    measurements["stack_level"] = float(level)
+    if actual_support.object_id != reference.object_id:
+        measurements["root_vertical_gap"] = subject.min[1] - reference.max[1]
+    return RelationEvidence(
+        subject_id=subject.object_id,
+        predicate=predicate,
+        reference_id=reference.object_id,
+        reference_b_id=actual_support.object_id if actual_support.object_id != reference.object_id else None,
+        matched=matched,
+        tolerance=SUPPORT_FOOTPRINT_OVERLAP_MIN,
+        geometry_method=measured.geometry_method,
+        fallback=measured.fallback,
+        measurements=measurements,
+    )
+
+
+def stack_split(edges: list[RelationEvidence]) -> tuple[int, int]:
+    """(directly on the reference, stacked on or in another carried object), counting each subject once."""
+    levels: dict[str, float] = {}
+    for edge in edges:
+        level = edge.measurements.get("stack_level", 1.0)
+        levels[edge.subject_id] = min(level, levels.get(edge.subject_id, level))
+    direct = sum(1 for level in levels.values() if level <= 1.0)
+    return direct, len(levels) - direct
+
+
+def stack_split(edges: list[RelationEvidence]) -> tuple[int, int]:
+    """(directly on the reference, stacked on or in another carried object), counting each subject once."""
+    levels: dict[str, float] = {}
+    for edge in edges:
+        level = edge.measurements.get("stack_level", 1.0)
+        levels[edge.subject_id] = min(level, levels.get(edge.subject_id, level))
+    direct = sum(1 for level in levels.values() if level <= 1.0)
+    return direct, len(levels) - direct
 
 
 def _around_within(

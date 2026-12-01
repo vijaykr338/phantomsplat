@@ -437,6 +437,8 @@ class _Executor:
             edges = self._nearest(step, subjects, references)
         elif predicate == "between":
             edges = self._between(step, subjects, references, references_b)
+        elif predicate in ("on_surface", "on_top_of"):
+            edges = self._carried(predicate, subjects, references)
         else:
             edges = self._pairwise(step, subjects, references)
         edges.sort(key=_edge_order)
@@ -474,6 +476,22 @@ class _Executor:
                     )
                 if evidence.matched:
                     edges.append(evidence)
+        return edges
+
+    def _carried(self, predicate: str, subjects: list[SceneObject], references: list[SceneObject]) -> list[RelationEvidence]:
+        """Direct and stacked contents of each reference, with evidence from the immediate support."""
+        edges: list[RelationEvidence] = []
+        assigned: set[str] = set()
+        for reference in references:
+            details = spatial.surface_stack_details(reference, self.objects)
+            for subject in subjects:
+                if subject.object_id in assigned:
+                    continue
+                detail = details.get(subject.object_id)
+                if detail is not None:
+                    level, supporter = detail
+                    edges.append(spatial.carried_evidence(predicate, subject, reference, level, supporter))
+                    assigned.add(subject.object_id)
         return edges
 
     def _nearest(self, step: QueryStep, subjects: list[SceneObject], references: list[SceneObject]) -> list[RelationEvidence]:
@@ -799,7 +817,7 @@ class _Story:
         text = self.headline()
         follow = self.follow_up()
         if follow is None:
-            return text
+            return text + self._split_note(self.winner_edges())
         found = {edge.subject_id for edge in self.values[follow.id].edges}
         noun = self._noun(follow.input)
         if noun == "objects" and len(found) == 1:
@@ -807,7 +825,15 @@ class _Story:
         phrase = _FOLLOW_UP_PHRASES.get(follow.predicate or "", follow.predicate or "")
         if len(self.winners()) > 1:
             phrase = phrase.replace(" it", " them")
-        return f"{text} I also found {len(found)} {noun} {phrase}.".replace("  ", " ")
+        text = f"{text} I also found {len(found)} {noun} {phrase}.".replace("  ", " ")
+        return text + self._split_note(self.values[follow.id].edges)
+
+    @staticmethod
+    def _split_note(edges: list[RelationEvidence]) -> str:
+        if not edges or any("stack_level" not in edge.measurements for edge in edges):
+            return ""
+        direct, stacked = spatial.stack_split(edges)
+        return f" Directly on the surface: {direct}; stacked on or inside another object: {stacked}."
 
     def evidence(self) -> dict[str, object]:
         ranking = self.values[self.ranking_step.id]
