@@ -3,7 +3,6 @@ import { SceneLibrary } from './components/SceneLibrary'
 import { DEFAULT_SCENE_ID } from './defaultScene'
 import { useSceneRoute } from './useSceneRoute'
 import { Viewer } from './Viewer'
-import { Analytics } from "@vercel/analytics/next"
 import './styles/index.css'
 
 function App() {
