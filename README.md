@@ -170,14 +170,7 @@ The suites cover plan interpretation, reference resolution (plural references, e
 
 ## Deploying
 
-PhantomSplat is set up for **Vercel** (frontend), **Render** (backend) and a private **Backblaze B2** bucket (scenes). [DEPLOYMENT.md](DEPLOYMENT.md) covers the bucket and key setup, CORS, how presigned URLs work, the Render and Vercel settings, post-deploy verification commands, troubleshooting, and the known limits.
-
-## Honest limits
-
-- Answers are only as good as the scene annotations: oriented object boxes with labels. The engine never fabricates geometry for missing or malformed annotations.
-- Only the operations listed above are supported. Anything else is reported as unsupported rather than approximated.
-- The backend assumes a single instance, because scene switching is guarded by an in-process lock.
-- Hosted behaviour (B2 CORS rules, Render cold starts, your LLM provider's latency) depends on your own accounts. [DEPLOYMENT.md](DEPLOYMENT.md) lists what has and has not been verified.
+PhantomSplat is set up for **Vercel** (frontend), **Render** (backend) and a private **Backblaze B2** bucket (scenes). [DEPLOYMENT.md](DEPLOYMENT.md) covers the bucket and key setup, CORS, how presigned URLs work, the Render and Vercel settings, post-deploy verification commands, troubleshooting.
 
 ## License
 
