@@ -503,14 +503,20 @@ def _support_relation_evidence(
 
 
 def on_surface_evidence(subject: SceneObject, reference: SceneObject) -> tuple[bool, RelationEvidence]:
-    """Direct support on a reference's top, allowing annotation sink and small reconstruction gaps."""
-    top = reference.max[1]
-    return _support_relation_evidence(
-        subject,
-        reference,
+    """Evidence for the preserved direct on-surface AABB contract."""
+    matched = on_surface(subject, reference)
+    return matched, RelationEvidence(
+        subject_id=subject.object_id,
         predicate="on_surface",
-        bottom_min=top - ON_SURFACE_SINK_TOLERANCE,
-        bottom_max=top + ON_SURFACE_VERTICAL_TOLERANCE,
+        reference_id=reference.object_id,
+        matched=matched,
+        tolerance=ON_SURFACE_VERTICAL_TOLERANCE,
+        geometry_method="aabb",
+        measurements={
+            "vertical_gap": subject.min[1] - reference.max[1],
+            "x_overlap": 1.0 if subject.min[0] < reference.max[0] and subject.max[0] > reference.min[0] else 0.0,
+            "z_overlap": 1.0 if subject.min[2] < reference.max[2] and subject.max[2] > reference.min[2] else 0.0,
+        },
     )
 
 
@@ -868,8 +874,24 @@ def directional(
 
 
 def on_surface(subject: SceneObject, reference: SceneObject) -> bool:
-    """True when the subject is directly supported by the reference's top surface."""
-    return on_surface_evidence(subject, reference)[0]
+    """True when the subject rests on the reference top using the legacy AABB overlap contract.
+
+    ``on_top_of`` is the stricter OBB/polygon support predicate. The public
+    ``on_surface`` query intentionally preserves the existing demo behaviour:
+    closed Y gap [0, tolerance] and strict AABB XZ overlap.
+    """
+    if subject.object_id == reference.object_id:
+        return False
+    bottom_y = subject.min[1]
+    top_y = reference.max[1]
+    if not top_y - _PREDICATE_EPS <= bottom_y <= top_y + ON_SURFACE_VERTICAL_TOLERANCE + _PREDICATE_EPS:
+        return False
+    return (
+        subject.min[0] < reference.max[0]
+        and subject.max[0] > reference.min[0]
+        and subject.min[2] < reference.max[2]
+        and subject.max[2] > reference.min[2]
+    )
 
 
 def surface_stack_details(reference: SceneObject, objects: list[SceneObject]) -> dict[str, tuple[int, SceneObject]]:

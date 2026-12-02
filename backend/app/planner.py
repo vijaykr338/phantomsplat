@@ -479,19 +479,23 @@ class _Executor:
         return edges
 
     def _carried(self, predicate: str, subjects: list[SceneObject], references: list[SceneObject]) -> list[RelationEvidence]:
-        """Direct and stacked contents of each reference, with evidence from the immediate support."""
+        """Evaluate the explicit pairwise surface predicate for each subject/reference pair.
+
+        Nested stack expansion belongs to the API's scene-level surface query. A
+        planner ``relate`` step is typed as a pairwise relation and must match the
+        direct predicate semantics used by the graph and direct spatial tests.
+        """
         edges: list[RelationEvidence] = []
-        assigned: set[str] = set()
         for reference in references:
-            details = spatial.surface_stack_details(reference, self.objects)
             for subject in subjects:
-                if subject.object_id in assigned:
+                if subject.object_id == reference.object_id:
                     continue
-                detail = details.get(subject.object_id)
-                if detail is not None:
-                    level, supporter = detail
-                    edges.append(spatial.carried_evidence(predicate, subject, reference, level, supporter))
-                    assigned.add(subject.object_id)
+                if predicate == "on_surface":
+                    matched, evidence = spatial.on_surface_evidence(subject, reference)
+                else:
+                    matched, evidence = spatial.on_top_of_evidence(subject, reference)
+                if matched:
+                    edges.append(evidence)
         return edges
 
     def _nearest(self, step: QueryStep, subjects: list[SceneObject], references: list[SceneObject]) -> list[RelationEvidence]:
@@ -833,7 +837,7 @@ class _Story:
         if not edges or any("stack_level" not in edge.measurements for edge in edges):
             return ""
         direct, stacked = spatial.stack_split(edges)
-        return f" Directly on the surface: {direct}; stacked on or inside another object: {stacked}."
+        return f" Directly on the surface: {direct}; stacked on or inside another object: {stacked}." if stacked else ""
 
     def evidence(self) -> dict[str, object]:
         ranking = self.values[self.ranking_step.id]

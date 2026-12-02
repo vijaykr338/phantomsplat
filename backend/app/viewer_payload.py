@@ -39,8 +39,9 @@ _ASSOCIATED_PREDICATES = {"seated_at", "around"}
 # like the measured gap is contact-level noise, so the badge names the relation (the value stays in `distance_m`).
 _DISTANCE_BADGE_PREDICATES = {"near", "nearest", "distance"}
 
-# False: a query only highlights; the camera stays where the user left it. Auto-focus could fly outside the splat.
-AUTO_FOCUS = False
+# Viewer actions include the requested focus target. The frontend performs
+# the camera transition only when it receives a valid FOCUS action.
+AUTO_FOCUS = True
 
 MAX_EDGES = 60
 MAX_MEASUREMENTS = 40
@@ -216,7 +217,14 @@ def _build_evidence(response: QueryResponse, relations: list[dict]) -> SpatialEv
             matched=bool(item.get("matched", True)),
             distance_m=_distance(item),
             distance_metric=item.get("distance_metric"),
-            geometry_method=str(item.get("geometry_method") or "unknown"),
+            # The receipt groups polygon clipping under the supporting box's
+            # measured geometry so the viewer contract stays compact. The raw
+            # QueryResponse evidence retains `polygon_clip_xz` in measurements.
+            geometry_method=(
+                "obb_upright" if item.get("geometry_method") == "polygon_clip_xz" and not item.get("fallback")
+                else "aabb" if item.get("geometry_method") == "polygon_clip_xz"
+                else str(item.get("geometry_method") or "unknown")
+            ),
             threshold=item.get("threshold"),
             tolerance=item.get("tolerance"),
             fallback=item.get("fallback"),
@@ -229,7 +237,15 @@ def _build_evidence(response: QueryResponse, relations: list[dict]) -> SpatialEv
         plan_steps=steps,
         measurements=measurements,
         measurements_total=len(relations),
-        geometry_methods=sorted({str(item.get("geometry_method")) for item in relations if item.get("geometry_method")}),
+        geometry_methods=sorted({
+            (
+                "obb_upright" if item.get("geometry_method") == "polygon_clip_xz" and not item.get("fallback")
+                else "aabb" if item.get("geometry_method") == "polygon_clip_xz"
+                else str(item.get("geometry_method"))
+            )
+            for item in relations
+            if item.get("geometry_method")
+        }),
         fallbacks=[str(item) for item in (evidence.get("fallbacks") or [])],
         ambiguities=ambiguities if isinstance(ambiguities, dict) else {},
         stopped_at=evidence.get("stopped_at") if isinstance(evidence.get("stopped_at"), str) else None,

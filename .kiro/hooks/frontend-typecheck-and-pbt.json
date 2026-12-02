@@ -8,7 +8,7 @@
       "matcher": "frontend[\\\\/]src[\\\\/].*\\.(ts|tsx)$",
       "action": {
         "type": "command",
-        "command": "cmd /c \"cd /d frontend && npx tsc --noEmit && npx vitest run --silent\""
+        "command": "cmd /c \"cd /d frontend && npx tsc -b && npx vitest run --silent\""
       },
       "timeout": 60
     }
