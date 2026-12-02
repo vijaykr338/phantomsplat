@@ -47,14 +47,14 @@ _MOST_SEATING_PATTERN = re.compile(
 _SURFACE_PATTERN = re.compile(r"\bon\s+(?:(?:this|that)\b|(?:the|a)\s+(?:table|shelf)\b)")
 # Proximity phrase of a counting question ("how many chairs are near the windows", "... within 2 m of the door").
 _NEAR_PHRASE_PATTERN = re.compile(
-    r"\bnear(?:\s+to)?\s+|\bnext\s+to\s+|\bclose\s+to\s+"
+    r"\bnear\s?by\b\s*|\bclose\s?by\b\s*|\bnear(?:\s+to)?\s+|\bnext\s+to\s+|\bclose\s+to\s+"
     r"|\bwithin\s+(?:\d+(?:\.\d+)?\s*(?:metres?|meters?|m)\s+)?(?:of|from)\s+"
 )
 
 
 # "the table with the most objects on it" / "which table has the most things on it"
 _MOST_OBJECTS_PATTERN = re.compile(
-    r"\bmost\s+(?:number\s+of\s+)?(?:objects?|things?|items?|stuff)\b(?:\s+(?:placed\s+|resting\s+|sitting\s+)?on\b)?"
+    r"\bmost\s+(?:(?:number|amount|count)\s+of\s+)?(?:objects?|things?|items?|stuff)\b(?:\s+(?:placed\s+|resting\s+|sitting\s+)?on\b)?"
 )
 # What follows "...the most chairs" when the user also wants what rests on that table:
 # ", then identify objects on it", "and what is on it", "and show the objects on that table".
@@ -99,7 +99,8 @@ def _composed_table_plan(normalized: str) -> QueryPlan | None:
     Both reuse the existing planner ops; nothing here evaluates geometry."""
     if not re.search(r"\btables?\b", normalized):
         return None
-    if _MOST_OBJECTS_PATTERN.search(normalized) and re.search(r"\bon\b", normalized):
+    # "the table with the most objects on it", and the shorter "tables which have the most amount of objects".
+    if _MOST_OBJECTS_PATTERN.search(normalized):
         steps = [
             *_tables_and_all_objects(),
             {"id": "onit", "op": "relate", "input": "everything", "reference": "tables", "predicate": "on_surface"},
@@ -171,7 +172,7 @@ def _noun(text: str) -> str | None:
 
 def _target_and_reference(left: str, right: str) -> tuple[str | None, str | None]:
     """Target label from the text before a relation phrase and reference label from the text after it."""
-    return _label_in(left), _noun(right)
+    return _label_in(left), (_noun(right) or None)
 
 
 def parse_question(question: str) -> QueryPlan:

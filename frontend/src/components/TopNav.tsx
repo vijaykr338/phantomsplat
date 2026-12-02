@@ -5,11 +5,9 @@ interface TopNavProps {
   onReset: () => void
   /** Back to the scene library. */
   onOpenLibrary?: () => void
-  /** Present in demo mode: clears selection, highlights, camera and conversation. */
-  onResetDemo?: () => void
 }
 
-export function TopNav({ sceneName, backendConnected, splatReady, onReset, onOpenLibrary, onResetDemo }: TopNavProps) {
+export function TopNav({ sceneName, backendConnected, splatReady, onReset, onOpenLibrary }: TopNavProps) {
   const backendState =
     backendConnected === null ? 'pending' : backendConnected ? 'ok' : 'error'
   const backendText =
@@ -36,11 +34,6 @@ export function TopNav({ sceneName, backendConnected, splatReady, onReset, onOpe
           <span className="pill__dot" />
           {splatReady ? 'Scene ready' : 'Scene loading'}
         </span>
-        {onResetDemo && (
-          <button type="button" className="btn" onClick={onResetDemo} title="Clear the selection, highlights and conversation and return to the start">
-            ↺ Reset demo
-          </button>
-        )}
         {onOpenLibrary && (
           <button type="button" className="btn" onClick={onOpenLibrary} title="Choose a different scene">
             ⊞ Scenes

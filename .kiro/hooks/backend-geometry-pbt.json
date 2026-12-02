@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Backend Geometry and Storage Tests",
+      "description": "Run deterministic distance, seating, scene-graph, and storage pytest suites when backend spatial or storage modules are saved.",
+      "trigger": "PostFileSave",
+      "matcher": "backend[\\\\/]app[\\\\/](spatial|scene_graph|storage|models)\\.py$",
+      "action": {
+        "type": "command",
+        "command": "backend\\.venv\\Scripts\\pytest.exe backend/tests/test_distance.py backend/tests/test_seating.py backend/tests/test_scene_graph.py backend/tests/test_storage.py -q"
+      },
+      "timeout": 60
+    }
+  ]
+}

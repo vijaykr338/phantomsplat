@@ -1,0 +1,427 @@
+{
+  "pbtResults": {
+    "1.3 Write tests for `openingViewFor` in `frontend/src/defaultScene.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796138175733
+    },
+    "5.2 Write tests in `frontend/src/explorerCollapse.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796138269967
+    },
+    "2.2 Rewrite the property tests in `frontend/src/useSceneRoute.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796138369070
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `frontend/src/defaultScene.ts`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080049
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138090262
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138140884
+      }
+    ],
+    "1.2 Add the `openingView` option to `frontend/src/hooks/useViewerEngine.ts`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080105
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138145586
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138224515
+      }
+    ],
+    "1.3 Write tests for `openingViewFor` in `frontend/src/defaultScene.test.ts`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080166
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138145730
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138225323
+      }
+    ],
+    "2.1 Rewrite `frontend/src/useSceneRoute.ts`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080206
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138146169
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138226113
+      }
+    ],
+    "2.2 Rewrite the property tests in `frontend/src/useSceneRoute.test.ts`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080248
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138326476
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138391625
+      }
+    ],
+    "2.3 Add example tests to `frontend/src/useSceneRoute.test.ts`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080302
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138395031
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138494383
+      }
+    ],
+    "3.1 Create `frontend/src/hooks/useDefaultSceneGuard.ts`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080344
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138146951
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138226618
+      }
+    ],
+    "3.2 Update `frontend/src/Viewer.tsx` for the guard, the opening view and demo removal": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080387
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138326566
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138390971
+      }
+    ],
+    "3.3 Rewrite `frontend/src/App.tsx`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080430
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138498043
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138554201
+      }
+    ],
+    "3.5 Write tests for `frontend/src/App.test.tsx`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080471
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138558410
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138610510
+      }
+    ],
+    "4.1 Update `frontend/src/components/TopNav.tsx`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080522
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138395825
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138493077
+      }
+    ],
+    "4.2 Update `frontend/src/components/PhantomChat.tsx`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080590
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138396669
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138492258
+      }
+    ],
+    "4.3 Update `frontend/src/components/SceneLibrary.tsx`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080633
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138397474
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138493565
+      }
+    ],
+    "4.4 Update `frontend/src/styles/library.css`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080677
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138397853
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138491493
+      }
+    ],
+    "4.6 Sweep remaining demo wording in `frontend/src` and `frontend/docs`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080718
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138614574
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138661430
+      }
+    ],
+    "5.1 Create `frontend/src/explorerCollapse.ts`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080767
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138090724
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138140464
+      }
+    ],
+    "5.2 Write tests in `frontend/src/explorerCollapse.test.ts`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080804
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138237694
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138318645
+      }
+    ],
+    "5.3 Add the collapse toggle to `frontend/src/components/SceneExplorer.tsx`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080844
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138147513
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138227248
+      }
+    ],
+    "5.4 Wire the collapse state in `frontend/src/Viewer.tsx`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080886
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138498664
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138554569
+      }
+    ],
+    "5.5 Add the rail and transition styles in `frontend/src/styles/layout.css`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080927
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138237923
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138318099
+      }
+    ],
+    "5.6 Write tests for the toggle in `frontend/src/components/SceneExplorer.test.tsx`": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138080978
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138326675
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138390196
+      }
+    ],
+    "6. Final checkpoint - Run the quality gates": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138081017
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138664703
+      },
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138734974
+      }
+    ],
+    "1. Default scene constant and opening/reset camera view": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138225385
+      }
+    ],
+    "2. Router rewrite": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138494445
+      }
+    ],
+    "5. Collapsible Scene Explorer": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138554634
+      }
+    ],
+    "3. Default-scene fallback guard, Viewer wiring and App": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138610578
+      }
+    ],
+    "4. Remove demo markings": [
+      {
+        "executionId": "0fba3830-e9f9-4d1d-91fe-9944d9868773",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796138661490
+      }
+    ]
+  }
+}

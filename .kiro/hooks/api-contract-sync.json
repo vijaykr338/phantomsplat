@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "API Contract and Spatial Truth Check",
+      "description": "Audit Pydantic models, TypeScript API types, and spatial-truth steering boundaries whenever contract or LLM files are saved.",
+      "trigger": "PostFileSave",
+      "matcher": "(backend[\\\\/]app[\\\\/](models|llm|viewer_payload)\\.py|frontend[\\\\/]src[\\\\/]api[\\\\/]ragApi\\.ts)$",
+      "action": {
+        "type": "agent",
+        "prompt": "Verify that Pydantic schemas in backend/app/models.py and TypeScript interfaces in frontend/src/api/ragApi.ts remain aligned, and confirm no spatial math or ungrounded LLM claims were introduced (per .kiro/steering/tech.md and .kiro/steering/spatial-truth.md)."
+      }
+    }
+  ]
+}

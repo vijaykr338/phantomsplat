@@ -1,0 +1,9 @@
+b9d7fd3c274ba5c4b45213a2d8d0b9ada6b948e7 frontend/src/engine/gaussianSupport.scene.test.ts
+772b7f387ec318f85e348a8d13e70508db4c7d63 frontend/src/engine/gaussianSupport.test.ts
+cff67e9307edab138521bdfea9f94387330d7aae frontend/src/engine/gaussianSupport.ts
+b930bbac3898657160ab6ddbe83bd423c4a1b042 frontend/src/engine/ingest/buildScene.ts
+f5e4a53c8d37b297c16da2aa60881a77f304e0f0 frontend/src/engine/ingest/geometry.ts
+cf44c23eebefc096227764de4c22672372ee5986 frontend/src/engine/ingest/sceneCatalog.ts
+bc88397167616df28b13acd54343c3a8d8ed9f01 frontend/src/engine/ingest/types.ts
+915f0e25edd5de20db0b493caedd4a5cd1aff2ea frontend/src/engine/viewerInput.explore.test.ts
+81e8317a7830d4fac51cc25d96e825ff9acb536c frontend/src/engine/viewerInput.ts

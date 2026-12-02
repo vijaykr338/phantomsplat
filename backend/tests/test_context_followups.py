@@ -152,3 +152,52 @@ def test_nothing_in_the_scene_reports_the_widest_search(ask):
 
 def test_query_plan_defaults_unchanged():
     assert QueryPlan(intent="near").radius is None
+
+# --- "nearby" is a measured proximity question --------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "see if there is a curtain nearby",
+        "is there any curtain nearby?",
+        "is there a curtain near by",
+        "find a curtain close by",
+    ],
+)
+def test_nearby_wording_measures_distance_from_the_selected_object(ask, question):
+    post = ask([table("t1", 0.0), curtain("c1", 1.0, z=1.2)])
+    body = post(question=question, context={"selected_object_id": "t1"})
+    assert body["status"] == "success"
+    assert body["plan"]["intent"] == "near"
+    assert body["plan"]["reference_id"] == "t1"
+    assert [r["object_id"] for r in body["results"]] == ["c1"]
+    assert body["results"][0]["distance"] is not None
+    edge = body["spatial_edges"][0]
+    assert {edge["source_id"], edge["target_id"]} == {"c1", "t1"}
+    assert edge["distance_m"] == pytest.approx(body["results"][0]["distance"], abs=1e-3)
+
+
+def test_a_search_plan_for_a_nearby_question_is_promoted_to_near(ask):
+    # A model that answers "nearby" with a plain search would return objects with no distance.
+    post = ask([table("t1", 0.0), curtain("c1", 1.0, z=1.2)])
+    body = post(
+        question="see if there is a curtain nearby",
+        plan={"intent": "search", "target_label": "curtain"},
+        context={"selected_object_id": "t1"},
+    )
+    assert body["plan"]["intent"] == "near" and body["plan"]["reference_id"] == "t1"
+    assert body["results"][0]["distance"] is not None
+
+
+def test_a_plain_search_without_proximity_wording_is_left_alone(ask):
+    post = ask([table("t1", 0.0), curtain("c1", 1.0, z=1.2)])
+    body = post(question="find a curtain", plan={"intent": "search", "target_label": "curtain"}, context={"selected_object_id": "t1"})
+    assert body["plan"]["intent"] == "search"
+
+
+def test_nearby_without_any_reference_reports_it_instead_of_searching(ask):
+    post = ask([table("t1", 0.0), curtain("c1", 1.0, z=1.2)])
+    body = post(question="see if there is a curtain nearby")
+    assert body["status"] != "success" or body["results"] == []
+    assert "distance" not in body["answer"].lower() or "no reference" in body["answer"].lower()

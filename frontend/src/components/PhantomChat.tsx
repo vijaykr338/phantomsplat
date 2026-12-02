@@ -5,6 +5,7 @@ import {
   useState,
   type FormEvent,
   type KeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
 } from 'react'
 import {
   querySpatialApi,
@@ -18,6 +19,14 @@ import type { GroundTruthAnnotation } from '../ground-truth/types'
 import { CameraDistanceSlider } from './CameraDistanceSlider'
 import { ApiError, describeApiError } from '../api/http'
 import { SpatialEvidenceCard } from './SpatialEvidenceCard'
+import {
+  clampSuggestionsHeight,
+  readSuggestionsHeight,
+  SUGGESTIONS_HEIGHT_MAX,
+  SUGGESTIONS_HEIGHT_MIN,
+  SUGGESTIONS_HEIGHT_STEP,
+  writeSuggestionsHeight,
+} from '../chatLayout'
 
 export interface HistoryEntry {
   role: 'user' | 'assistant'
@@ -43,8 +52,6 @@ export interface PhantomChatProps {
   cameraDistance?: number
   onCameraDistanceChange?: (value: number) => void
   onCameraDistanceCommit?: (value: number) => void
-  /** Demo mode: the example questions are labelled as the guided demo. */
-  demo?: boolean
 }
 
 interface Preset {
@@ -52,15 +59,19 @@ interface Preset {
   question: string
   /** Needs a table selected first: the question says "this table". */
   needsTable?: boolean
+  /** Needs any object selected first: the answer is measured from the selection. */
+  needsSelection?: boolean
 }
 
-// The example questions of the guided demo. They are ordinary questions sent to the real backend; nothing in the
+// Example questions offered as one-click chips. They are ordinary questions sent to the real backend; nothing in the
 // answer is prepared in advance.
 const PRESETS: Preset[] = [
-  { label: 'Seating arrangements', question: 'Identify the seating arrangements.' },
+  { label: 'All seating arrangements', question: 'Identify all seating arrangements.' },
   { label: 'Objects on this table', question: 'How many objects are on this table?', needsTable: true },
-  { label: 'Chairs near the windows', question: 'How many and what kind of chairs are near the windows?' },
   { label: 'Table with the most chairs', question: 'Find the table with the most chairs around it.' },
+  { label: 'Closest decorative painting', question: 'Find the closest decorative painting.', needsSelection: true },
+  { label: 'Tables with the most objects', question: 'Find tables which have most amount of objects.' },
+  { label: 'All tables in the scene', question: 'Find all tables present in the scene.' },
 ]
 
 const MAX_HISTORY_ENTRIES = 20
@@ -84,7 +95,6 @@ export function PhantomChat({
   onResults,
   onFlyTo,
   sceneId = '',
-  demo = false,
   cameraDistance,
   onCameraDistanceChange,
   onCameraDistanceCommit,
@@ -94,6 +104,9 @@ export function PhantomChat({
   const [busy, setBusy] = useState(false)
   const [inlineError, setInlineError] = useState<string | null>(null)
   const busyRef = useRef(false)
+  // Height of the example-questions area; dragged with the handle above it and remembered between visits.
+  const [suggestionsHeight, setSuggestionsHeight] = useState(readSuggestionsHeight)
+  const resizeDrag = useRef<{ startY: number; startHeight: number } | null>(null)
   // The object the last answer was about (its focus, or its single reference object), for follow-ups like
   // 
   const historyRef = useRef<HTMLDivElement>(null)
@@ -116,6 +129,37 @@ export function PhantomChat({
     const container = historyRef.current
     if (container) container.scrollTop = container.scrollHeight
   }, [sceneEntries, inlineError, busy])
+
+  useEffect(() => {
+    writeSuggestionsHeight(suggestionsHeight)
+  }, [suggestionsHeight])
+
+  // Dragging the handle up makes the area taller. Pointer capture keeps the drag alive outside the handle.
+  const handleResizeDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    event.preventDefault()
+    event.currentTarget.setPointerCapture(event.pointerId)
+    resizeDrag.current = { startY: event.clientY, startHeight: suggestionsHeight }
+  }
+  const handleResizeMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = resizeDrag.current
+    if (!drag) return
+    setSuggestionsHeight(clampSuggestionsHeight(drag.startHeight + (drag.startY - event.clientY)))
+  }
+  const handleResizeEnd = (event: ReactPointerEvent<HTMLDivElement>) => {
+    resizeDrag.current = null
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId)
+  }
+  const handleResizeKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    const next =
+      event.key === 'ArrowUp' ? suggestionsHeight + SUGGESTIONS_HEIGHT_STEP
+      : event.key === 'ArrowDown' ? suggestionsHeight - SUGGESTIONS_HEIGHT_STEP
+      : event.key === 'Home' ? SUGGESTIONS_HEIGHT_MAX
+      : event.key === 'End' ? SUGGESTIONS_HEIGHT_MIN
+      : null
+    if (next === null) return
+    event.preventDefault()
+    setSuggestionsHeight(clampSuggestionsHeight(next))
+  }
 
   const submitQuestion = async (rawQuestion: string) => {
     const question = rawQuestion.trim()
@@ -330,20 +374,49 @@ export function PhantomChat({
         )}
       </div>
 
-      <div className="chat-suggestions" role="group" aria-label={demo ? 'Demo questions' : 'Example questions'}>
+      <div
+        className="chat-suggestions-resizer"
+        role="separator"
+        aria-orientation="horizontal"
+        aria-label="Resize example questions"
+        aria-valuenow={suggestionsHeight}
+        aria-valuemin={SUGGESTIONS_HEIGHT_MIN}
+        aria-valuemax={SUGGESTIONS_HEIGHT_MAX}
+        tabIndex={0}
+        title="Drag to resize the example questions"
+        onPointerDown={handleResizeDown}
+        onPointerMove={handleResizeMove}
+        onPointerUp={handleResizeEnd}
+        onPointerCancel={handleResizeEnd}
+        onKeyDown={handleResizeKey}
+      />
+      <div
+        className="chat-suggestions"
+        role="group"
+        aria-label="Example questions"
+        style={{ height: suggestionsHeight }}
+      >
         {PRESETS.map((preset) => {
           const missingTable = preset.needsTable === true && !/table/i.test(selectedObjectLabel ?? '')
+          const missingSelection = preset.needsSelection === true && !selectedObjectLabel
+          const missing = missingTable || missingSelection
           return (
             <button
               type="button"
               className="chip"
               key={preset.question}
-              disabled={busy || missingTable}
-              title={missingTable ? 'Select a table in the scene or the object list first' : preset.question}
+              disabled={busy || missing}
+              title={
+                missingTable
+                  ? 'Select a table in the scene or the object list first'
+                  : missingSelection
+                    ? 'Select an object in the scene or the object list first'
+                    : preset.question
+              }
               onClick={() => handleSuggestionClick(preset.question)}
             >
               {preset.label}
-              {missingTable ? ' (select a table)' : ''}
+              {missingTable ? ' (select a table)' : missingSelection ? ' (select an object)' : ''}
             </button>
           )
         })}

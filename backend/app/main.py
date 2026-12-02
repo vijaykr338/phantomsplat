@@ -513,6 +513,20 @@ def _rule_plan(question: str) -> QueryPlan | None:
         return plan  # "how many chairs are near the windows": both labels exist in this scene's catalogue
     return None
 
+_PROXIMITY_WORDS = re.compile(r"\b(?:near\s?by|close\s?by|near(?:\s+to)?|close\s+to|next\s+to)\b")
+
+
+def _promote_proximity(plan: QueryPlan, question: str) -> QueryPlan:
+    """A proximity question must be measured. A plain `search` plan ("see if there is a painting nearby") returns
+    objects with no distance, so when the wording asks for nearness the plan becomes `near`; the reference then comes
+    from the question or the selection, and a missing reference is reported rather than silently dropped."""
+    if plan.intent != "search" or plan.reference_id is not None:
+        return plan
+    if not _PROXIMITY_WORDS.search(question.lower()):
+        return plan
+    return plan.model_copy(update={"intent": "near"})
+
+
 def _route_query(request: QueryRequest, question: str, history: list[dict[str, str]]) -> QueryResponse:
     plan = (
         request.plan
@@ -520,6 +534,7 @@ def _route_query(request: QueryRequest, question: str, history: list[dict[str, s
         or parse_with_llm(question, sorted({item.label for item in OBJECTS}), history)
         or parse_question(question)
     )
+    plan = _promote_proximity(plan, question)
     plan = _resolve_context(plan, request.context, BY_ID, question)
     if plan.intent not in _ROUTED_INTENTS:
         return QueryResponse(status="invalid", answer="Unsupported query intent.", evidence=_evidence())
@@ -1046,7 +1061,10 @@ def _resolve_context(
         referent = previous
     if not isinstance(referent, str) or not referent or referent not in by_id or plan.reference_id is not None:
         return plan
-    if _asks_about_many(question, plan.reference_label or ("table" if plan.intent == "seating" else None)):
+    # "Is there any painting nearby?": the quantifier belongs to the painting (the target), not to a reference that
+    # was never named, so the selected object is still the thing "nearby" is measured from.
+    unnamed_near = plan.intent == "near" and not plan.reference_label
+    if not unnamed_near and _asks_about_many(question, plan.reference_label or ("table" if plan.intent == "seating" else None)):
         if plan.reference_label and plan.intent in _CONTEXT_REFERENCE_INTENTS:
             plan.reference_group = True
         return plan

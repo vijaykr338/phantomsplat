@@ -1,0 +1,645 @@
+{
+  "pbtResults": {
+    "3.2 Write tests for the Box_Role style mapping in `ground-truth/boxRoles.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796150123346
+    },
+    "3.3 Write property test for role assignment precedence": {
+      "status": "passed",
+      "lastRunTimestamp": 1796150127628
+    },
+    "1.4 Write property test for per-segment labels": {
+      "status": "passed",
+      "lastRunTimestamp": 1796150231121
+    },
+    "1.5 Write property test for label text composition": {
+      "status": "passed",
+      "lastRunTimestamp": 1796150234536
+    },
+    "4.3 Write property test for no filled wireframe faces": {
+      "status": "passed",
+      "lastRunTimestamp": 1796150259314
+    }
+  },
+  "executionHistory": {
+    "1.1 Add label helpers and remove the badge limits in `viewer/queryViz.ts`": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149559782
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149570505
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149685591
+      }
+    ],
+    "1.2 Reduce `viewer/laserLines.ts` to Connector-only drawing": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149559832
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149695759
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149807591
+      }
+    ],
+    "1.3 Update `viewer/queryViz.test.ts` for per-edge labels": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149559888
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149695853
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149805564
+      }
+    ],
+    "1.4 Write property test for per-segment labels": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149559951
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150156259
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150367229
+      }
+    ],
+    "1.5 Write property test for label text composition": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149560004
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150367417
+      }
+    ],
+    "1.6 Write property test for the missing-label fallback": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149560062
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150156380
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150367578
+      }
+    ],
+    "1.7 Write property test for unique layout keys": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149560142
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150367783
+      }
+    ],
+    "2.1 Implement `viewer/labelLayout.ts`": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149560197
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149570595
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149684340
+      }
+    ],
+    "2.2 Write example unit tests in `viewer/labelLayout.test.ts`": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149560249
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149695993
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149806365
+      }
+    ],
+    "2.3 Write property test for no overlap when the labels fit": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149560304
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149827224
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150045172
+      }
+    ],
+    "2.4 Write property test for the minimum gap": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149560357
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150061409
+      }
+    ],
+    "2.5 Write property test for canvas containment": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149560414
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149827321
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150045298
+      }
+    ],
+    "2.6 Write property test for overflow behaviour": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149560481
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150061515
+      }
+    ],
+    "2.7 Write property test for input-order independence": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149560524
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149827434
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150045507
+      }
+    ],
+    "2.8 Write property test for stability under small camera movement": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149560571
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149827747
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150046306
+      }
+    ],
+    "2.9 Write property test for repeatability": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149560620
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150061876
+      }
+    ],
+    "2.10 Write property test for slot-change isolation": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149560693
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150062346
+      }
+    ],
+    "3.1 Implement `ground-truth/boxRoles.ts`": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149560755
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149570740
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149683052
+      }
+    ],
+    "3.2 Write tests for the Box_Role style mapping in `ground-truth/boxRoles.test.ts`": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149560804
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150068982
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150140895
+      }
+    ],
+    "3.3 Write property test for role assignment precedence": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149560858
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150141760
+      }
+    ],
+    "4.1 Switch wireframe drawing to per-role `LineSegments2`/`LineMaterial`": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149560912
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149696313
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149807173
+      }
+    ],
+    "4.2 Write regression tests in `ground-truth/GroundTruthOverlay.test.ts`": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149560973
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150156477
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150368008
+      }
+    ],
+    "4.3 Write property test for no filled wireframe faces": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561029
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150368982
+      }
+    ],
+    "5. Checkpoint - Pure modules and scene-side changes": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561086
+      }
+    ],
+    "6.1 Implement `viewer/annotationOverlay.ts`": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561141
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149827133
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150046705
+      }
+    ],
+    "6.2 Add overlay styles to `styles/overlays.css`": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561200
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150069064
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150140100
+      }
+    ],
+    "6.3 Write property test for leader lines": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561254
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150156600
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150369781
+      }
+    ],
+    "6.4 Write property test for label and leader colours": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561335
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150370613
+      }
+    ],
+    "6.5 Write property test for stale element removal": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561384
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150157049
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150371387
+      }
+    ],
+    "6.6 Write property test for constant label height": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561428
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150386158
+      }
+    ],
+    "6.7 Write property test for behind-camera hiding": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561471
+      }
+    ],
+    "6.8 Write property test for transform-free midpoints": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561513
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150386224
+      }
+    ],
+    "6.9 Write example tests for overlay behaviour": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561565
+      }
+    ],
+    "6.10 Write property test for slot-change motion": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561619
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150386290
+      }
+    ],
+    "6.11 Write test for duplicate segment keys in the overlay": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561672
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150372059
+      }
+    ],
+    "7.1 Capture the scope baseline before touching engine code": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561725
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149570860
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149685149
+      }
+    ],
+    "7.2 Add the optional `onAnnotationFrame` callback": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561779
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149696671
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149804766
+      }
+    ],
+    "8.1 Wire box roles and an always-on resolution hook into `Viewer.tsx`": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561834
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150386380
+      }
+    ],
+    "8.2 Wire the relationship label overlay into `Viewer.tsx`": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561884
+      }
+    ],
+    "9.1 Add a superseded note to `.kiro/specs/viewer-ui-redesign-and-mouselook-fix/tasks.md`": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561941
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149571081
+      },
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149683838
+      }
+    ],
+    "10. Final checkpoint - Verification and scope": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149561994
+      }
+    ],
+    "9. Mark the stale spec as superseded": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149683888
+      }
+    ],
+    "7. Render-loop callback in `hooks/useViewerEngine.ts`": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796149804849
+      }
+    ],
+    "2. Pure screen-space layout engine in `viewer/labelLayout.ts`": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150062392
+      }
+    ],
+    "3. Box roles in `ground-truth/boxRoles.ts`": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150141822
+      }
+    ],
+    "1. Relationship label text and per-edge labels in `viewer/queryViz.ts`": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150367870
+      }
+    ],
+    "4. Per-role wireframes in `ground-truth/GroundTruthOverlay.ts`": [
+      {
+        "executionId": "088b5882-946b-4861-92c2-8786d24f0ded",
+        "chatSessionId": "sess_c3abc534-6ea4-4192-8c91-1d82664fbd29",
+        "timestamp": 1796150369042
+      }
+    ]
+  }
+}

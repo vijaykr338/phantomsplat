@@ -257,6 +257,19 @@ textarea {
   min-height: 200px;
 }
 
+/* The body wrapper takes over the panel's column layout so the list keeps scrolling. */
+#scene-explorer-content {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+#scene-explorer-content[hidden] {
+  display: none;
+}
+
 .category-summary {
   display: flex;
   flex: none;

@@ -34,6 +34,60 @@
   gap: var(--gap);
 }
 
+/*
+ * Scene Explorer rail. The collapsed sidebar is 48px wide and the left grid column follows it,
+ * so the stage takes the freed width (the engine's ResizeObserver resizes the canvas).
+ * The column is switched with :has() instead of a second state in the shell's markup.
+ * Only the rail width transitions; the grid column changes at once, which is robust everywhere.
+ */
+.sidebar--left {
+  transition: width 200ms ease;
+}
+
+.sidebar--left-collapsed {
+  width: 48px;
+  overflow: hidden;
+}
+
+/* The rail shows the toggle only; other left-sidebar panels (e.g. the object explorer) cannot fit in 48px. */
+.sidebar--left-collapsed > :not(.ground-truth-panel) {
+  display: none;
+}
+
+/* Header and padding sized so the 32px toggle is centred inside the 48px rail. */
+.ground-truth-panel.ground-truth-panel--collapsed {
+  align-items: center;
+  padding: 7px;
+}
+
+.ground-truth-panel--collapsed .panel-title {
+  justify-content: center;
+  width: 100%;
+}
+
+/* Beats `.icon-btn` (26x26, defined later in components.css) by specificity, not by order. */
+.explorer-toggle.icon-btn {
+  min-width: 32px;
+  min-height: 32px;
+}
+
+.explorer-toggle.icon-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (min-width: 960px) {
+  .app-shell:has(.sidebar--left-collapsed) {
+    grid-template-columns: 48px minmax(0, 1fr) var(--sidebar-right);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar--left {
+    transition: none;
+  }
+}
+
 .stage {
   position: relative;
   overflow: hidden;
@@ -182,6 +236,10 @@
   }
   .stage { min-height: 48dvh; }
   .sidebar { max-height: 70dvh; }
+  /* Single-column layout has no side rail: a collapsed explorer just shrinks to its header. */
+  .sidebar--left-collapsed { width: auto; }
+  .ground-truth-panel.ground-truth-panel--collapsed { flex: none; min-height: 0; align-items: stretch; padding: 12px; }
+  .ground-truth-panel--collapsed .panel-title { justify-content: space-between; }
   .topbar { grid-template-columns: 1fr; padding: 8px 12px; }
   .topbar__actions { justify-content: flex-start; flex-wrap: wrap; }
   .topbar__brand p { display: none; }

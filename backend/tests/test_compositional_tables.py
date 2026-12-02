@@ -364,3 +364,20 @@ def test_response_model_round_trips_the_new_evidence():
         key: value for key, value in outcome.evidence.items() if key != "relations"
     })
     assert response.evidence["winner_ids"] == ["t1"]
+
+
+def test_most_amount_of_objects_wording_ranks_tables_by_objects_on_surface():
+    # "find tables which have most amount of objects" used to fall through to a plain search of every table.
+    objects = tables_with_objects()
+    for question in (
+        "Find tables which have most amount of objects.",
+        "find the tables with the most number of objects",
+        "which table has the most objects",
+    ):
+        outcome = run(question, objects)
+        assert ids(outcome) and set(ids(outcome)) <= {"t1", "a1", "a2", "a3"}, question
+        assert "t3" not in ids(outcome) and "t2" not in ids(outcome), question
+
+
+def test_find_all_tables_stays_a_plain_search():
+    assert parse_question("Find all tables present in the scene.").intent == "search"

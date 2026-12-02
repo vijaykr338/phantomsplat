@@ -27,6 +27,12 @@ export const lookAnglesFrom = (from: THREE.Vector3, to: THREE.Vector3) => {
 interface UseViewerEngineOptions {
   sceneUrl: string
   rotationX: number
+  /**
+   * When present, both the initial camera pose and Reset_View use it verbatim. It is already in
+   * viewer space, so neither rotationX nor any scene transform is applied. Omitted for every scene
+   * except the Default_Scene, which keeps its automatic framing.
+   */
+  openingView?: Anchor
   placementLabelRef: MutableRefObject<string | null>
   groundTruthVisibleRef: MutableRefObject<boolean>
   onPlace: (position: [number, number, number], label: string) => void
@@ -71,6 +77,7 @@ function createPerfReadout(container: HTMLElement) {
 export function useViewerEngine({
   sceneUrl,
   rotationX,
+  openingView,
   placementLabelRef,
   groundTruthVisibleRef,
   onPlace,
@@ -108,9 +115,12 @@ export function useViewerEngine({
 
     const camera = new THREE.PerspectiveCamera(60, 1, 0.01, 1000)
     camera.rotation.order = 'YXZ'
-    camera.position.copy(START_POSITION)
+    // Computed once per mount; the initial pose and resetView() below both read these.
+    const startPosition = openingView ? new THREE.Vector3(...openingView.position) : START_POSITION
+    const startTarget = openingView ? new THREE.Vector3(...openingView.target) : START_TARGET
+    camera.position.copy(startPosition)
     cameraRef.current = camera
-    lookRef.current = lookAnglesFrom(START_POSITION, START_TARGET)
+    lookRef.current = lookAnglesFrom(startPosition, startTarget)
 
     const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true })
     // Splat rendering is fill-rate bound: 2x on a hi-DPI screen is 4x the pixels for little visible gain.
@@ -188,8 +198,8 @@ export function useViewerEngine({
 
     const resetView = () => {
       cancelFlyTo()
-      camera.position.copy(START_POSITION)
-      lookRef.current = lookAnglesFrom(START_POSITION, START_TARGET)
+      camera.position.copy(startPosition)
+      lookRef.current = lookAnglesFrom(startPosition, startTarget)
       callbacksRef.current.onStatus('Ready')
     }
     resetViewRef.current = resetView

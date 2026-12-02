@@ -6,7 +6,9 @@ import { LoadingScreen, type LoadStep } from './LoadingScreen'
 
 interface SceneLibraryProps {
   lastSceneId: string | null
-  onOpen: (sceneId: string, options?: { demo?: boolean }) => void
+  onOpen: (sceneId: string) => void
+  /** True when the app fell back here because the default scene could not be opened. */
+  defaultUnavailable?: boolean
 }
 
 type ListState =
@@ -50,13 +52,11 @@ function sizeText(bytes: number | null): string {
 function SceneCard({
   scene,
   isLast,
-  isDemo,
   query,
   onOpen,
 }: {
   scene: SceneInfo
   isLast: boolean
-  isDemo: boolean
   query: string
   onOpen: () => void
 }) {
@@ -85,7 +85,6 @@ function SceneCard({
             <span className="scene-card__nopreview">No preview</span>
           )}
           {isLast && <span className="scene-card__badge">Last opened</span>}
-          {isDemo && <span className="scene-card__badge scene-card__badge--demo">Demo scene</span>}
         </span>
         <span className="scene-card__body">
           <strong>{scene.label}</strong>
@@ -116,13 +115,12 @@ function SceneCard({
 }
 
 /** Pick which 3DGS scene to open. Every card is a real scene in storage; nothing here is mock data. */
-export function SceneLibrary({ lastSceneId, onOpen }: SceneLibraryProps) {
+export function SceneLibrary({ lastSceneId, onOpen, defaultUnavailable = false }: SceneLibraryProps) {
   const { state, retry } = useSceneList()
   const [search, setSearch] = useState('')
   const query = search.trim().toLowerCase()
 
   const scenes = state.phase === 'ready' ? state.list.scenes : []
-  const demoScene = useMemo(() => scenes.find((scene) => scene.id === (state.phase === 'ready' ? state.list.demo_scene_id : null)) ?? null, [scenes, state])
   const last = useMemo(() => scenes.find((scene) => scene.id === lastSceneId && scene.ready) ?? null, [scenes, lastSceneId])
 
   if (state.phase !== 'ready') {
@@ -166,19 +164,10 @@ export function SceneLibrary({ lastSceneId, onOpen }: SceneLibraryProps) {
         )}
       </header>
 
-      {demoScene && (
-        <section className="demo-hero" aria-label="Guided demo">
-          <div>
-            <h2>Try the guided demo</h2>
-            <p>
-              Opens {demoScene.label} with example questions: seating, objects on a table, chairs near the windows and
-              the table with the most chairs. Every answer is calculated from the scene.
-            </p>
-          </div>
-          <button type="button" className="btn primary demo-hero__start" onClick={() => onOpen(demoScene.id, { demo: true })}>
-            Start the demo
-          </button>
-        </section>
+      {defaultUnavailable && (
+        <p className="library__notice" role="alert">
+          The default scene could not be opened. Choose a scene below.
+        </p>
       )}
 
       <section className="library__intro">
@@ -202,7 +191,6 @@ export function SceneLibrary({ lastSceneId, onOpen }: SceneLibraryProps) {
               key={scene.id}
               scene={scene}
               isLast={scene.id === lastSceneId}
-              isDemo={scene.id === demoScene?.id}
               query={query}
               onOpen={() => onOpen(scene.id)}
             />

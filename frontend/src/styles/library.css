@@ -194,49 +194,22 @@
   .scene-card:hover:not(:disabled) { transform: none; }
 }
 
-/* Guided demo launcher and the preview fallback. */
-.demo-hero {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+/* Shown when the default scene could not be opened and the user was sent here instead. */
+.library__notice {
   max-width: 1280px;
-  margin: 28px auto 0;
-  padding: 18px 20px;
-  border: 1px solid var(--accent-ring);
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, rgba(139, 124, 246, 0.14), rgba(17, 19, 27, 0.9));
-}
-
-.demo-hero h2 {
-  margin: 0 0 4px;
-  font-size: 18px;
-}
-
-.demo-hero p {
-  max-width: 62ch;
-  margin: 0;
-  color: var(--text-muted);
-}
-
-.demo-hero__start {
-  min-height: 40px;
-  padding: 0 20px;
-  font-size: var(--fs-md);
-}
-
-.scene-card__nopreview {
-  color: var(--text-faint);
+  margin: 20px auto 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  border-radius: var(--radius-sm);
+  background: rgba(251, 191, 36, 0.08);
+  color: var(--warn);
   font-size: var(--fs-sm);
 }
 
-.scene-card__badge--demo {
-  left: auto;
-  right: 8px;
-  background: var(--bg-raised);
-  color: var(--accent-strong);
-  border: 1px solid var(--accent-ring);
+/* Preview fallback when a scene has no floor plan image. */
+.scene-card__nopreview {
+  color: var(--text-faint);
+  font-size: var(--fs-sm);
 }
 
 .library__empty {

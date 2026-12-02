@@ -84,9 +84,41 @@
   display: flex;
   flex: none;
   flex-wrap: wrap;
+  align-content: flex-start;
   gap: 4px;
-  max-height: 76px;
+  min-height: 0;
   overflow-y: auto;
+}
+
+/* Drag handle above the example questions: pull up for a taller area, down for a shorter one. */
+.chat-suggestions-resizer {
+  position: relative;
+  flex: none;
+  height: 10px;
+  margin: -4px 0;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.chat-suggestions-resizer::before {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 36px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border);
+  transform: translateX(-50%);
+  content: '';
+}
+
+.chat-suggestions-resizer:hover::before,
+.chat-suggestions-resizer:focus-visible::before {
+  background: var(--accent);
+}
+
+.chat-suggestions-resizer:focus-visible {
+  outline: none;
 }
 
 .chat-form {

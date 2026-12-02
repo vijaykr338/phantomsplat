@@ -174,7 +174,7 @@ export function makeLabelSprite(text: string, color: string): THREE.Sprite | nul
     transparent: true,
     depthTest: false,
   }))
-  const worldHeight = 0.2
+  const worldHeight = 0.11
   sprite.scale.set(worldHeight * (width / height), worldHeight, 1)
   return sprite
 }

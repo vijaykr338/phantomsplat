@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { anchors } from './anchors'
+import { openingViewFor } from './defaultScene'
 import { SPLAT_ROTATION_X } from './sceneTransform'
 import { ObjectExplorer } from './components/ObjectExplorer'
 import { SceneExplorer } from './components/SceneExplorer'
+import { readExplorerCollapsed, writeExplorerCollapsed } from './explorerCollapse'
 import { makeLabelSprite, rebuildGroundTruthOverlay } from './ground-truth/GroundTruthOverlay'
 import { loadGroundTruth } from './ground-truth/groundTruthLoader'
 import type { GroundTruthAnnotation } from './ground-truth/types'
@@ -31,6 +33,7 @@ import { AssetError, clearAssetCache } from './api/assetFetch'
 import type { SceneAssets } from './api/scenesApi'
 import { LoadingScreen, type LoadStep } from './components/LoadingScreen'
 import { useSceneAssets } from './hooks/useSceneAssets'
+import { useDefaultSceneGuard } from './hooks/useDefaultSceneGuard'
 import './styles/index.css'
 
 const ORIENTATIONS = [
@@ -91,13 +94,12 @@ interface SceneViewProps {
   assets: SceneAssets
   /** Links valid for another minute at least (fetches new ones when needed). */
   ensureFresh: (force?: boolean) => Promise<SceneAssets>
-  demo: boolean
   onOpenLibrary?: () => void
   /** Reload the scene with fresh download links. */
   onReload: () => void
 }
 
-function SceneView({ scene, assets, ensureFresh, demo, onOpenLibrary, onReload }: SceneViewProps) {
+function SceneView({ scene, assets, ensureFresh, onOpenLibrary, onReload }: SceneViewProps) {
   const placementLabelRef = useRef<string | null>(null)
   const groundTruthVisibleRef = useRef(false)
   const [, setStatus] = useState('Loading scene…')
@@ -135,9 +137,14 @@ function SceneView({ scene, assets, ensureFresh, demo, onOpenLibrary, onReload }
   // The splat link is fixed for this mount so a refreshed link can never restart a running download; a reload remounts.
   const [plyUrl] = useState(assets.urls.ply)
   const [splatProgress, setSplatProgress] = useState<{ loaded: number; total: number | null } | null>(null)
-  const [chatEpoch, setChatEpoch] = useState(0) // bumping it gives the chat a clean conversation
+  const [chatEpoch] = useState(0) // the chat's remount key; changing it would give the chat a clean conversation
+  // Decided once per mount, so the first camera placement and Reset view always use the same pose.
+  const openingView = openingViewFor(scene.id) ?? undefined
   const reloadedForExpiry = useRef(false)
   const [cameraDistance, setCameraDistance] = useState(readCameraDistance)
+  // Scene Explorer collapse is a layout preference: it never touches selection, highlights or the chat.
+  const [explorerCollapsed, setExplorerCollapsed] = useState(readExplorerCollapsed)
+  useEffect(() => { writeExplorerCollapsed(explorerCollapsed) }, [explorerCollapsed])
   const selectedAnnotation = groundTruth.find((annotation) => annotation.id === selectedGroundTruthId) ?? null
   const splatTotal = splatProgress?.total ?? assets.sizes.ply ?? null
   const splatFraction = splatProgress && splatTotal ? Math.min(1, splatProgress.loaded / splatTotal) : null
@@ -191,6 +198,7 @@ function SceneView({ scene, assets, ensureFresh, demo, onOpenLibrary, onReload }
   } = useViewerEngine({
     sceneUrl: plyUrl,
     rotationX,
+    openingView,
     placementLabelRef,
     groundTruthVisibleRef,
     onPlace: (position, label) => {
@@ -385,21 +393,6 @@ function SceneView({ scene, assets, ensureFresh, demo, onOpenLibrary, onReload }
     if (selectedAnnotation) flyToAnnotation(selectedAnnotation, { farther: true, scale: value })
   }
 
-  // Back to a clean start for the next demo run: no selection, highlights, lines, colours or conversation.
-  const resetDemo = () => {
-    setSelectedGroundTruthId(null)
-    setSelectedObjectId(null)
-    setHighlightedIds(new Set())
-    setHighlightGroups([])
-    setSpatialEdges([])
-    setManualColors({})
-    setShowBoxes(false)
-    setPlacementLabel(null)
-    setSpatialError(null)
-    setChatEpoch((value) => value + 1)
-    resetViewRef.current?.()
-  }
-
   const clearHighlights = () => {
     setHighlightedIds(new Set())
     setHighlightGroups([])
@@ -529,9 +522,9 @@ function SceneView({ scene, assets, ensureFresh, demo, onOpenLibrary, onReload }
 
   return (
     <main className="app-shell">
-      <TopNav sceneName={selectedScene.label} backendConnected={backendConnected} splatReady={splatReady} onReset={() => resetViewRef.current?.()} onOpenLibrary={onOpenLibrary} onResetDemo={demo ? resetDemo : undefined} />
+      <TopNav sceneName={selectedScene.label} backendConnected={backendConnected} splatReady={splatReady} onReset={() => resetViewRef.current?.()} onOpenLibrary={onOpenLibrary} />
 
-      <div className="sidebar sidebar--left">
+      <div className={`sidebar sidebar--left${explorerCollapsed ? ' sidebar--left-collapsed' : ''}`}>
         {spatialIndex !== null && <ObjectExplorer index={spatialIndex} selectedObjectId={selectedObjectId} onSelect={(id) => { setSelectedObjectId(id); if (!id) setStatus('Ready') }} />}
         <SceneExplorer
           annotations={groundTruth}
@@ -546,6 +539,8 @@ function SceneView({ scene, assets, ensureFresh, demo, onOpenLibrary, onReload }
           onFocus={flyToAnnotation}
           categoryColors={manualColors}
           onCategoryColor={setCategoryColor}
+          collapsed={explorerCollapsed}
+          onToggleCollapsed={() => setExplorerCollapsed((collapsed) => !collapsed)}
         />
       </div>
 
@@ -571,7 +566,7 @@ function SceneView({ scene, assets, ensureFresh, demo, onOpenLibrary, onReload }
           {spatialError && <div className="toast error" role="alert">Spatial index unavailable: {spatialError}</div>}
           {placementLabel && <div className="toast placement-hint" role="status">Click the floor to place <strong>{placementLabel}</strong><button type="button" className="icon-btn" onClick={() => setPlacementLabel(null)} aria-label="Cancel placement">×</button></div>}
         </div>
-        {!demo && <DebugDrawer
+        <DebugDrawer
           anchors={anchors}
           open={debugOpen}
           captures={captures}
@@ -597,13 +592,12 @@ function SceneView({ scene, assets, ensureFresh, demo, onOpenLibrary, onReload }
           onExportRegistered={exportRegisteredObjects}
           onSelectGroundTruth={setSelectedGroundTruthId}
           onSelectGroundTruthAnchor={setSelectedGroundTruthAnchorId}
-        />}
+        />
       </section>
 
       <div className="sidebar sidebar--right">
         <PhantomChat
           key={chatEpoch}
-          demo={demo}
           selectedObjectId={selectedGroundTruthId}
           selectedObjectLabel={selectedAnnotation?.label ?? null}
           annotations={groundTruth}
@@ -639,19 +633,34 @@ const sceneLabel = (sceneId: string) => {
   return /^\d+$/.test(head) ? `Scene ${head}` : sceneId
 }
 
+const noop = () => {}
+
 interface ViewerProps {
   sceneId: string
-  /** Demo mode: dev tools hidden, a reset button, and the example questions up front. */
-  demo?: boolean
+  /** True when this is the default scene, which may send the user to the library if it cannot be opened. */
+  guardDefaultScene: boolean
+  /** True only for the root route (`#/`), where the scene list is checked before the scene opens. */
+  isRootRoute: boolean
+  /** Opens the scene library (`#/scenes`). */
   onOpenLibrary?: () => void
+  /** The default scene is missing, not ready, or failed with an error that retrying cannot fix. */
+  onDefaultSceneUnavailable?: () => void
 }
 
 /**
  * Opens one scene: wakes the backend, fetches the download links, then mounts the viewer (which loads the splat and
  * the annotations). Everything the user sees while waiting comes from the same five-step LoadingScreen.
  */
-export function Viewer({ sceneId, demo = false, onOpenLibrary }: ViewerProps) {
+export function Viewer({ sceneId, guardDefaultScene, isRootRoute, onOpenLibrary, onDefaultSceneUnavailable }: ViewerProps) {
   const loader = useSceneAssets(sceneId)
+  useDefaultSceneGuard({
+    enabled: guardDefaultScene,
+    isRootRoute,
+    sceneId,
+    assetsPhase: loader.phase,
+    assetsCanRetry: loader.canRetry,
+    onUnavailable: onDefaultSceneUnavailable ?? noop,
+  })
   const [generation, setGeneration] = useState(0)
   // Leaving a scene drops its cached downloads, so nothing from it can reach the next one.
   useEffect(() => () => clearAssetCache(), [sceneId])
@@ -703,7 +712,6 @@ export function Viewer({ sceneId, demo = false, onOpenLibrary }: ViewerProps) {
       scene={{ id: sceneId, label: sceneLabel(sceneId) }}
       assets={loader.assets}
       ensureFresh={loader.ensureFresh}
-      demo={demo}
       onOpenLibrary={onOpenLibrary}
       onReload={reload}
     />

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Frontend Typecheck and PBT",
+      "description": "Run TypeScript type-checking and Vitest/fast-check property-based tests whenever frontend source files are saved.",
+      "trigger": "PostFileSave",
+      "matcher": "frontend[\\\\/]src[\\\\/].*\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "cmd /c \"cd /d frontend && npx tsc --noEmit && npx vitest run --silent\""
+      },
+      "timeout": 60
+    }
+  ]
+}
