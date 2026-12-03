@@ -114,6 +114,22 @@ function SceneCard({
   )
 }
 
+/** Purely decorative Halloween backdrop for the gallery: moon, drifting fog, cobwebs and a few bats. */
+function HauntedAtmosphere() {
+  return (
+    <div className="library__atmosphere" aria-hidden="true">
+      <span className="library__moon" />
+      <span className="library__fog library__fog--a" />
+      <span className="library__fog library__fog--b" />
+      <span className="library__web library__web--left" />
+      <span className="library__web library__web--right" />
+      <span className="library__bat library__bat--1" />
+      <span className="library__bat library__bat--2" />
+      <span className="library__bat library__bat--3" />
+    </div>
+  )
+}
+
 /** Pick which 3DGS scene to open. Every card is a real scene in storage; nothing here is mock data. */
 export function SceneLibrary({ lastSceneId, onOpen, defaultUnavailable = false }: SceneLibraryProps) {
   const { state, retry } = useSceneList()
@@ -138,17 +154,20 @@ export function SceneLibrary({ lastSceneId, onOpen, defaultUnavailable = false }
       { id: 'scenes', label: 'Listing the scenes', status: state.phase === 'list' ? 'active' : state.phase === 'error' ? 'pending' : 'pending', progress: state.phase === 'list' ? null : undefined },
     ]
     return (
-      <LoadingScreen
-        title="Opening PhantomSplat"
-        steps={steps}
-        error={state.phase === 'error' ? state.message : null}
-        onRetry={state.phase === 'error' ? retry : undefined}
-      />
+      <div className="library-theme">
+        <LoadingScreen
+          title="Opening PhantomSplat"
+          steps={steps}
+          error={state.phase === 'error' ? state.message : null}
+          onRetry={state.phase === 'error' ? retry : undefined}
+        />
+      </div>
     )
   }
 
   return (
     <main className="library">
+      <HauntedAtmosphere />
       <header className="library__header">
         <div className="topbar__brand">
           <span className="topbar__logo" aria-hidden="true" />

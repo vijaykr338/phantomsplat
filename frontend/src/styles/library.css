@@ -1,20 +1,60 @@
-/* Scene library: the page for choosing which scene to open. */
+/* Scene library: the page for choosing which scene to open.
+   Halloween theme. The palette is overridden only inside .library / .library-theme, so the viewer keeps its violet tokens. */
+.library,
+.library-theme {
+  --bg-app: #0c0709;
+  --bg-panel: #150d11;
+  --bg-raised: #1f1318;
+  --bg-input: #10090c;
+  --bg-hover: #2a171c;
+  --border: #3a2118;
+  --border-strong: #5c3320;
+  --text: #f6eadf;
+  --text-muted: #bba392;
+  --text-faint: #806a5d;
+  --accent: #ff7a1a;
+  --accent-strong: #ffa24d;
+  --accent-ink: #1c0a02;
+  --accent-soft: rgba(255, 122, 26, 0.16);
+  --accent-ring: rgba(255, 122, 26, 0.6);
+  --haunt-violet: #a78bfa;
+  --haunt-glow: rgba(255, 122, 26, 0.45);
+}
+/* Wrapper for the gallery's loading screen: carries the theme tokens without adding a box. */
+.library-theme {
+  display: contents;
+}
+.library-theme .load-screen {
+  background:
+    radial-gradient(700px 420px at 50% 0%, rgba(255, 122, 26, 0.12), transparent 70%),
+    radial-gradient(700px 500px at 50% 100%, rgba(124, 58, 237, 0.16), transparent 70%),
+    var(--bg-app);
+}
+
 .library {
+  position: relative;
+  isolation: isolate;
   min-height: 100dvh;
   padding: 20px clamp(16px, 4vw, 48px) 48px;
-  background: var(--bg-app);
+  overflow-x: clip;
+  background:
+    radial-gradient(1100px 560px at 82% -8%, rgba(255, 122, 26, 0.13), transparent 62%),
+    radial-gradient(900px 620px at 0% 105%, rgba(124, 58, 237, 0.2), transparent 62%),
+    var(--bg-app);
   color: var(--text);
   font-family: var(--font);
   font-size: var(--fs-md);
   line-height: 1.4;
 }
-
+.library > :not(.library__atmosphere) {
+  position: relative;
+  z-index: 1;
+}
 .library h1,
 .library h2,
 .library p {
   margin: 0;
 }
-
 .library__header {
   display: flex;
   align-items: center;
@@ -23,60 +63,66 @@
   max-width: 1280px;
   margin: 0 auto;
 }
-
 .library .topbar__brand h1 {
-  font-size: var(--fs-lg);
+  font-size: 20px;
+  text-shadow: 0 0 18px var(--haunt-glow);
 }
-
 .library .topbar__brand p {
   color: var(--text-muted);
   font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
-
+.library .topbar__logo {
+  width: 28px;
+  height: 32px;
+}
 .library__intro {
   display: grid;
   gap: 8px;
   max-width: 1280px;
-  margin: 36px auto 20px;
+  margin: 40px auto 24px;
 }
-
 .library__intro h2 {
-  font-size: 26px;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #fff3e6;
+  text-shadow: 0 0 22px var(--haunt-glow), 0 0 2px rgba(255, 122, 26, 0.8);
+  animation: candle-flicker 7s linear infinite;
 }
-
 .library__intro p {
   color: var(--text-muted);
 }
-
 .library__intro input {
   width: min(420px, 100%);
-  min-height: 36px;
-  margin-top: 6px;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  min-height: 38px;
+  margin-top: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
   background: var(--bg-input);
   color: var(--text);
   font: inherit;
 }
-
+.library__intro input::placeholder {
+  color: var(--text-faint);
+}
 .library__intro input:focus {
   border-color: var(--accent);
   outline: 2px solid var(--accent-soft);
+  box-shadow: 0 0 18px -4px var(--haunt-glow);
 }
-
 .library__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 14px;
+  gap: 16px;
   max-width: 1280px;
   margin: 0 auto;
   padding: 0;
   list-style: none;
 }
-
 .scene-card {
   display: flex;
   flex-direction: column;
@@ -85,115 +131,115 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg-panel);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #1b1016 0%, #120a0e 100%);
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.12s, transform 0.12s;
+  transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s;
 }
-
 .scene-card:hover:not(:disabled) {
   border-color: var(--accent);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 1px var(--accent-soft),
+    0 14px 32px -14px var(--haunt-glow),
+    0 0 26px -6px rgba(255, 122, 26, 0.3);
 }
-
 .scene-card:focus-visible {
   outline: 2px solid var(--accent-ring);
   outline-offset: 2px;
 }
-
 .scene-card:disabled {
   cursor: not-allowed;
   opacity: 0.5;
 }
-
 .scene-card--last {
   border-color: var(--accent-ring);
+  box-shadow: 0 0 22px -8px var(--haunt-glow);
 }
-
 .scene-card__preview {
   position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 5 / 3;
-  background: #0c0d13;
+  background:
+    radial-gradient(ellipse at 50% 110%, rgba(124, 58, 237, 0.22), transparent 65%),
+    #0d080b;
   border-bottom: 1px solid var(--border);
 }
-
-/* The floor plans are white-on-dark-furniture; invert them to sit on the dark theme. */
+/* A faint tombstone arch around each floor plan. */
+.scene-card__preview::after {
+  content: '';
+  position: absolute;
+  inset: 8px 14px 0;
+  border: 1px solid rgba(255, 162, 77, 0.22);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 46% 46% 0 0;
+  pointer-events: none;
+}
+/* The floor plans are light linework on a dark ground; tint them ember-orange to sit on the theme. */
 .scene-card__preview img {
   width: 100%;
   height: 100%;
   padding: 8px;
   object-fit: contain;
   image-rendering: pixelated;
-  filter: invert(1) brightness(0.85);
+  filter: invert(1) sepia(1) saturate(2.4) hue-rotate(-14deg) brightness(0.85);
 }
-
 .scene-card__badge {
   position: absolute;
   top: 8px;
   left: 8px;
-  padding: 2px 8px;
+  z-index: 1;
+  padding: 2px 9px;
   border-radius: var(--radius-pill);
   background: var(--accent);
   color: var(--accent-ink);
   font-size: 10.5px;
-  font-weight: 650;
+  font-weight: 700;
+  box-shadow: 0 0 12px var(--haunt-glow);
 }
-
 .scene-card__body {
   display: grid;
   gap: 4px;
   padding: 10px 12px 12px;
 }
-
 .scene-card__body strong {
-  font-size: var(--fs-lg);
-  font-weight: 650;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
-
 .scene-card__body code {
   color: var(--text-faint);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
 }
-
 .scene-card__meta {
   color: var(--text-muted);
   font-size: var(--fs-sm);
 }
-
 .scene-card__meta--loading {
   color: var(--text-faint);
 }
-
 .scene-card__meta--error {
   color: var(--danger);
 }
-
 .scene-card__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
   margin-top: 2px;
 }
-
 .scene-card__tags span {
   padding: 1px 8px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-pill);
   color: var(--text-muted);
   font-size: var(--fs-xs);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .scene-card { transition: none; }
-  .scene-card:hover:not(:disabled) { transform: none; }
-}
-
 /* Shown when the default scene could not be opened and the user was sent here instead. */
 .library__notice {
   max-width: 1280px;
@@ -205,15 +251,122 @@
   color: var(--warn);
   font-size: var(--fs-sm);
 }
-
 /* Preview fallback when a scene has no floor plan image. */
 .scene-card__nopreview {
   color: var(--text-faint);
   font-size: var(--fs-sm);
 }
-
 .library__empty {
   max-width: 1280px;
   margin: 0 auto;
   color: var(--text-muted);
+}
+
+/* Atmosphere: decorative only, never captures the pointer. */
+.library__atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.library__moon {
+  position: absolute;
+  top: 5vh;
+  right: clamp(90px, 14vw, 240px);
+  width: clamp(64px, 7vw, 104px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 32%, #fff1d6 0%, #ffd29a 48%, #f0a45a 100%);
+  opacity: 0.8;
+  box-shadow:
+    0 0 50px 12px rgba(255, 168, 80, 0.28),
+    0 0 140px 50px rgba(255, 122, 26, 0.14);
+}
+.library__fog {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: 46vh;
+  border-radius: 50%;
+  filter: blur(40px);
+}
+.library__fog--a {
+  bottom: -14vh;
+  background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.2), transparent 66%);
+  animation: fog-drift 38s ease-in-out infinite alternate;
+}
+.library__fog--b {
+  bottom: -24vh;
+  background: radial-gradient(ellipse at center, rgba(255, 122, 26, 0.12), transparent 66%);
+  animation: fog-drift 52s ease-in-out infinite alternate-reverse;
+}
+.library__web {
+  position: absolute;
+  top: 0;
+  width: clamp(110px, 14vw, 190px);
+  aspect-ratio: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160' fill='none' stroke='%23e8dcff' stroke-opacity='.3' stroke-width='1'%3E%3Cpath d='M0 0H160M0 0L152 52M0 0L114 114M0 0L52 152M0 0V160'/%3E%3Cpath d='M38 0Q18 18 0 38M76 0Q36 36 0 76M114 0Q56 56 0 114M152 0Q76 76 0 152'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.library__web--left {
+  left: 0;
+}
+.library__web--right {
+  right: 0;
+  transform: scaleX(-1);
+}
+.library__bat {
+  position: absolute;
+  left: -8vw;
+  width: 34px;
+  height: 14px;
+  background: #3b2458;
+  opacity: 0.9;
+  clip-path: polygon(50% 18%, 54% 2%, 58% 18%, 66% 12%, 80% 6%, 100% 10%, 92% 32%, 83% 24%, 74% 40%, 64% 28%, 56% 44%, 50% 34%, 44% 44%, 36% 28%, 26% 40%, 17% 24%, 8% 32%, 0 10%, 20% 6%, 34% 12%, 42% 18%, 46% 2%);
+  animation: bat-fly 26s linear infinite, bat-flap 0.32s ease-in-out infinite alternate;
+}
+.library__bat--1 { top: 14vh; animation-duration: 26s, 0.32s; animation-delay: 2s, 0s; }
+.library__bat--2 { top: 28vh; width: 24px; height: 10px; animation-duration: 34s, 0.28s; animation-delay: 11s, 0s; }
+.library__bat--3 { top: 8vh; width: 28px; height: 12px; animation-duration: 30s, 0.36s; animation-delay: 19s, 0s; }
+
+@keyframes fog-drift {
+  from { transform: translateX(-6%); }
+  to { transform: translateX(6%); }
+}
+@keyframes bat-fly {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(30vw, -20px); }
+  50% { transform: translate(60vw, 14px); }
+  75% { transform: translate(90vw, -16px); }
+  100% { transform: translate(120vw, 6px); }
+}
+@keyframes bat-flap {
+  from { scale: 1 1; }
+  to { scale: 1 0.45; }
+}
+/* Mostly steady glow with a rare, brief dip, like a candle in a draught. */
+@keyframes candle-flicker {
+  0%, 100% { opacity: 1; }
+  91% { opacity: 1; }
+  92% { opacity: 0.78; }
+  93% { opacity: 1; }
+  95% { opacity: 0.86; }
+  96% { opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  .library__moon { right: 24px; }
+  .library__bat--3 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-card { transition: none; }
+  .scene-card:hover:not(:disabled) { transform: none; }
+  .library__intro h2,
+  .library__fog { animation: none; }
+  /* Bats are parked in view instead of flying. */
+  .library__bat { animation: none; }
+  .library__bat--1 { left: 18vw; }
+  .library__bat--2 { left: 62vw; }
+  .library__bat--3 { left: 40vw; }
 }

@@ -140,9 +140,10 @@
 }
 
 .topbar__brand h1 {
+  font-family: var(--font-display);
   font-size: var(--fs-lg);
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
@@ -152,13 +153,29 @@
   white-space: nowrap;
 }
 
+/* A small ghost. The silhouette is a mask (eyes are holes), filled with the accent colour of the surrounding theme. */
 .topbar__logo {
+  position: relative;
   flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #d4ccff 0%, var(--accent) 45%, #3a2f8f 100%);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  width: 22px;
+  height: 26px;
+  filter: drop-shadow(0 0 5px var(--accent-ring));
+  animation: ghost-bob 4.5s ease-in-out infinite;
+}
+.topbar__logo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #ece8ff 0%, var(--accent) 55%, var(--accent-strong) 100%);
+  -webkit-mask: var(--ghost-shape) center / contain no-repeat;
+  mask: var(--ghost-shape) center / contain no-repeat;
+}
+@keyframes ghost-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topbar__logo { animation: none; }
 }
 
 .topbar__scene {
